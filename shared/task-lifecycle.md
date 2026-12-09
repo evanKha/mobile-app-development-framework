@@ -46,4 +46,4 @@ Tasks live in `specs/features/FEAT-NNN-*/tasks.md` (feature work) or `tracking/B
 ```
 
 `tracking/BACKLOG.md` keeps one summary table row per task:
-`| TASK-042 | <title> | P1 | READY | FEAT-007 | TASK-041 |`. `scripts/status.sh` counts states from those rows.
+`| TASK-042 | <title> | P1 | READY | FEAT-007 | TASK-041 |`. For bug work the Feature column holds the `BUG-NNN` ID. `scripts/status.sh` counts states from those rows.

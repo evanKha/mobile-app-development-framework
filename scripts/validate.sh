@@ -89,6 +89,30 @@ for f in agents/*.md; do
   [ $ok -eq 1 ] && pass "agent $base" || fail "agent $base:$why"
 done
 
+# ---------- 5b. Platform adapters ----------
+ADAPTER_HEADINGS="Detection|Verified versions and requirements|Toolchain and commands|Project structure|Conventions|Topic files|Known pitfalls|Unverified"
+TIER1_FILES="ADAPTER.md architecture.md native-integration.md testing.md security.md performance.md build-release.md upgrades.md troubleshooting.md"
+TIER2_FILES="ADAPTER.md architecture.md testing.md security.md build-release.md"
+if [ -d platforms ]; then
+  for id in capacitor react-native ios-native flutter android-native; do
+    case "$id" in capacitor|react-native|ios-native) files="$TIER1_FILES" ;; *) files="$TIER2_FILES" ;; esac
+    ok=1; why=""
+    for f in $files; do
+      p="platforms/$id/$f"
+      [ -f "$p" ] || { ok=0; why="$why missing:$f"; continue; }
+      if [ "$f" = ADAPTER.md ]; then
+        IFS='|'; for h in $ADAPTER_HEADINGS; do grep -qx "## $h" "$p" || { ok=0; why="$why $f:missing:'$h'"; }; done; unset IFS
+      else
+        grep -q '^Verified: ' "$p" || { ok=0; why="$why $f:no-Verified-line"; }
+        grep -qx '## Sources' "$p" || { ok=0; why="$why $f:no-Sources"; }
+      fi
+    done
+    [ $ok -eq 1 ] && pass "adapter $id" || fail "adapter $id:$why"
+  done
+else
+  notrun "platform adapters (platforms/ not present)"
+fi
+
 # ---------- 6. Scripts ----------
 for s in $(find scripts tests -name '*.sh' -type f | LC_ALL=C sort); do
   if bash -n "$s" 2>/dev/null; then :; else fail "bash -n $s"; continue; fi

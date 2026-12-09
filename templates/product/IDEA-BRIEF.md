@@ -37,8 +37,18 @@ _Date: YYYY-MM-DD · Status: Draft | Validated | Rejected_
 |---|---|---|
 
 ## Validation status
-| Hypothesis | Type (problem / solution / market) | Evidence | Status (Verified / Assumption / Invalidated) |
+| Hypothesis | Type (problem / solution / market) | Evidence | Status (Verified / Reported / Assumption / Invalidated) |
 |---|---|---|---|
+
+## Riskiest assumptions and experiments
+<!-- H-NN and E-NN IDs are local to this brief. Rank by impact if wrong × uncertainty. -->
+| ID | Assumption | Experiment (E-NN) | Pass signal | Result |
+|---|---|---|---|---|
+
+## Recommendation
+- **Decision:** continue / pivot / stop
+- **Reasons:**
+- **Decided by / date:**
 
 ## Open questions
 -

@@ -42,7 +42,13 @@ case "$tool" in
       *" npm publish"*|*" yarn publish"*|*" pnpm publish"*|*" pod trunk push"*|*" flutter pub publish"*|*" dart pub publish"*) reason="publishes a package (safety rule 5)" ;;
       *" gh release create"*|*" gh repo create"*|*" gh pr merge"*) reason="creates a release/repository or merges on GitHub (safety rule 5)" ;;
       *"firebase deploy"*|*"firebase appdistribution:distribute"*) reason="deploys or distributes to users (gate G8)" ;;
-      *" npm audit fix"*|*" npm update"*|*" npm install "[!-]*|*" npm i "[!-]*|*" yarn add "*|*" pnpm add "*|*" npx expo install "[!-]*|*" yarn upgrade"*|*" yarn up "*|*" pnpm update"*|*" pnpm up "*|*" pod update"*|*" pod repo update"*|*" flutter pub upgrade"*|*" npx expo install --fix"*|*" npx cap migrate"*|*" npx @capacitor/cli migrate"*) reason="adds or upgrades dependencies (safety rule 6)" ;;
+      *" npm audit fix"*|*" npm update"*|*" npm install "[!-]*|*" npm i "[!-]*|*" yarn add "*|*" pnpm add "*|*" npx expo install "[!-]*|*" yarn upgrade"*|*" yarn up "*|*" pnpm update"*|*" pnpm up "*|*" pod update"*|*" pod repo update"*|*" flutter pub upgrade"*|*" flutter pub add "*|*" flutter pub remove "*|*" dart pub add "*|*" dart pub remove "*|*" dart pub upgrade"*|*"gradlew wrapper"*|*" npx expo install --fix"*|*" npx cap migrate"*|*" npx @capacitor/cli migrate"*) reason="adds or upgrades dependencies (safety rule 6)" ;;
+      *"expo prebuild"*--clean*) reason="regenerates and deletes the native ios/ and android/ folders (safety rule 4)" ;;
+      *"cap spm-migration-assistant"*) reason="restructures the iOS project from CocoaPods to SPM (approved migration step, gate GM)" ;;
+      *"--keystorepass"*|*"--keystorealiaspass"*) reason="passes a signing password on the command line (safety rule 2)" ;;
+      *"-allowProvisioningUpdates"*) reason="lets Xcode create or change signing certificates and profiles (safety rule 2)" ;;
+      *"xcodebuild"*"-exportArchive"*) reason="exports an archive; ExportOptions destination=upload sends it to Apple (gate G7)" ;;
+      *" swift package update"*) reason="updates Swift package dependencies (safety rule 6)" ;;
       *"drop database"*|*"DROP DATABASE"*|*"DROP TABLE"*|*"drop table"*) reason="destructive database operation (safety rule 4)" ;;
     esac
     ;;

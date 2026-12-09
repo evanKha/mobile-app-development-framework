@@ -10,10 +10,10 @@ Created in the **application repository** by `/mobile:project-init`. Git-tracked
 ├── docs/
 │   ├── product/                  # VISION, IDEA-BRIEF, MARKET-RESEARCH, PRD, MVP
 │   ├── architecture/             # OVERVIEW, TECHNICAL-STACK, CODEBASE-MAP, DATA-FLOW, API-CONTRACTS, DATABASE
-│   ├── design/                   # USER-FLOWS, NAVIGATION, DESIGN-SYSTEM, ui-specifications/
+│   ├── design/                   # USER-FLOWS, NAVIGATION, DESIGN-SYSTEM, ui-specifications/FEAT-NNN-<screen>.md
 │   ├── audit/                    # BASELINE, DEPENDENCIES, TECHNICAL-DEBT, SECURITY (brownfield)
 │   ├── features/                 # FEATURE-INVENTORY (brownfield)
-│   ├── quality/                  # TEST-STRATEGY, test-reports/
+│   ├── quality/                  # TEST-STRATEGY, test-reports/, code-reviews/, performance/
 │   ├── release/                  # IOS-CHECKLIST, ANDROID-CHECKLIST, RELEASE-HISTORY, ROLLBACK-PLAN
 │   └── decisions/                # ADR-NNNN-*.md
 ├── specs/
@@ -22,7 +22,7 @@ Created in the **application repository** by `/mobile:project-init`. Git-tracked
 │   └── technical/                # cross-cutting technical specs
 ├── plans/
 │   ├── roadmap/ROADMAP.md
-│   └── implementation/PLAN-NNN-<slug>.md
+│   └── implementation/PLAN-NNN-<slug>.md   # migrations: PLAN-NNN-migrate-<slug>.md
 ├── tracking/
 │   ├── PROJECT-STATUS.md  CURRENT-FOCUS.md  BACKLOG.md
 │   ├── MILESTONES.md  BLOCKERS.md  RELEASE-STATUS.md

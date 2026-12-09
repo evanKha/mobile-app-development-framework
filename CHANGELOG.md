@@ -12,6 +12,13 @@ All notable changes to this framework are documented here. The format follows [K
 - Hooks: a PreToolUse guard that asks before pushes, store uploads, signing-material writes and dependency changes, and a SessionStart continuity summary.
 - Workflows `new-app`, `existing-app`, `new-feature`.
 - Test suite (`tests/run.sh`) and six synthetic fixtures.
+- Platform adapters in `platforms/`: Capacitor, React Native and native iOS (Tier 1), Flutter and native Android (Tier 2), with versions and policies sourced and dated.
+- Skills `idea`, `research`, `prd`, `design`, `architect`, `feature`, `bugfix`, `implementation`, `code-review`, `migrate`, `test`, `security`, `performance-audit`, `database-design`, `api-design`, with reference checklists.
+- Templates for navigation, UI specs, data flow, database, API contracts, migration plans, code reviews, test strategy and reports, and performance reports.
+- `scripts/validate.sh` checks platform adapter structure.
+### Changed
+- The PreToolUse guard also asks before `flutter`/`dart pub add|remove|upgrade`, `gradlew wrapper`, `expo prebuild --clean`, `cap spm-migration-assistant`, keystore passwords on the command line, `-allowProvisioningUpdates`, `xcodebuild -exportArchive` and `swift package update`.
+- Research notes: Play App Signing requirement, `EncryptedSharedPreferences` deprecation, privacy-manifest key names, Capacitor 9 build tool versions and React Native 0.88 iOS dependency status are now verified.
 
 ## [0.1.0] - 2026-12-09
 ### Added

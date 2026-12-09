@@ -30,7 +30,7 @@ Find and classify security and privacy weaknesses in the mobile app and its conf
 - `docs/architecture/*` (auth, data flow, storage), `docs/audit/SECURITY.md` and earlier findings, `docs/decisions/`.
 - `tracking/CURRENT-FOCUS.md`, `tracking/BLOCKERS.md`.
 - Layout per `${CLAUDE_PLUGIN_ROOT}/shared/project-layout.md`.
-- Platform: read only `${CLAUDE_PLUGIN_ROOT}/platforms/<id>/ADAPTER.md` for the detected platform (security pitfalls section).
+- Platform: for each detected platform, `${CLAUDE_PLUGIN_ROOT}/platforms/<id>/ADAPTER.md` (Known pitfalls) and `${CLAUDE_PLUGIN_ROOT}/platforms/<id>/security.md`. For Capacitor, React Native and Flutter apps, also the host files `platforms/ios-native/security.md` and `platforms/android-native/security.md`.
 
 ## Allowed actions
 - Read any project file; search for secret patterns and risky APIs.

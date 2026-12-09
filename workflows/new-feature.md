@@ -1,6 +1,6 @@
 # Workflow: new feature
 
-**Entry command:** `/mobile:feature` (skill planned for Phase 3). Until then, follow this workflow manually with the agents named below.
+**Entry command:** `/mobile:feature`. The skill implements this workflow; the steps below are its contract. Supporting skills: `/mobile:implementation`, `/mobile:code-review`, `/mobile:test`.
 
 Requirement → Impact analysis → Specification → Approval → Implementation plan → Development → Testing → Review → Documentation.
 
@@ -17,8 +17,8 @@ Requirement → Impact analysis → Specification → Approval → Implementatio
 | 3 | Specification: technical design, acceptance criteria, tests | mobile-architect, ui-ux-designer (UI), backend-specialist (API) | `technical-design.md`, `acceptance-criteria.md` |
 | 4 | **Gate GS**: user approves the spec | user | Decision-log row |
 | 5 | Implementation plan and tasks | mobile-architect / product-manager | `plans/implementation/PLAN-NNN-*.md`, `tasks.md`, BACKLOG rows (`READY`) |
-| 6 | Development, task by task (`IN_PROGRESS → REVIEW`) | mobile-developer, ios-specialist, android-specialist | Code + tests, evidence in the task |
-| 7 | Code review (`REVIEW → TESTING`) | code review (+ security-reviewer if the change touches auth, storage, network, WebView or deep links) | Review notes, fixes |
+| 6 | Development, task by task (`IN_PROGRESS → REVIEW`), via `/mobile:implementation` | mobile-developer, ios-specialist, android-specialist | Code + tests, evidence in the task |
+| 7 | Code review (`REVIEW → TESTING`), via `/mobile:code-review`; report in `docs/quality/code-reviews/` | code review (+ security-reviewer if the change touches auth, storage, network, WebView or deep links) | Review notes, fixes |
 | 8 | Testing against acceptance criteria (`TESTING → DONE`) | qa-engineer | Test report with result words |
 | 9 | Documentation | technical-writer | Architecture/ADR updates, CHANGELOG `Unreleased`, FEATURE-INVENTORY (brownfield), handoff |
 

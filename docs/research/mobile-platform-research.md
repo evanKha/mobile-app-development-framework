@@ -14,6 +14,7 @@ All facts were read from official sources on **2026-12-09**. Facts marked ✔✔
 | Capacitor 8 (previous major): iOS 15.0, minSdk 24, compile/target 36, Xcode 26+, Node 22+ | https://capacitorjs.com/docs/updating/8-0 |
 | ✔✔ iOS dependencies: **Swift Package Manager** is the default since v8. CocoaPods is opt-in. CocoaPods Trunk is expected to become read-only on **2 Dec 2026**, and the guide suggests moving to SPM. In v9 SPM builds Capacitor from source in `node_modules/@capacitor/ios`, so run `npm install` then `npx cap sync ios` before Xcode resolves packages | https://capacitorjs.com/docs/updating/9-0 |
 | v9 breaking changes include: SwiftUI `App` entry point on iOS, R8 by default for Android release builds, edge-to-edge on Android, `cap run --url` replacing `-l/--host/--port`, `ACCESS_LOCAL_NETWORK` for apps targeting API 37 | https://capacitorjs.com/docs/updating/9-0 |
+| Capacitor 9 upgrade guide: Android Gradle Plugin **9.4.1**, Gradle wrapper **9.8.2**; `insetsHandling` default changes to `'native'`; `npx cap migrate` automates most steps; iOS projects can move to SPM with `npx cap spm-migration-assistant` | https://capacitorjs.com/docs/updating/9-0, https://capacitorjs.com/docs/ios/spm |
 | Official plugin catalogue includes App, Camera, Filesystem, Network, Keyboard, Push Notifications, Local Notifications, Preferences, Privacy Screen, Status Bar, System Bars, Splash Screen. **No official secure-storage plugin** | https://capacitorjs.com/docs/apis |
 | `@capacitor/preferences` uses UserDefaults (iOS) / SharedPreferences (Android) and is "not meant to be used as a local database". For encryption it points to Ionic Secure Storage. **Framework rule: treat Preferences as unencrypted and never store tokens or secrets in it** | https://capacitorjs.com/docs/apis/preferences |
 | `@capacitor/app` events: `appStateChange`, `pause`, `resume`, `appUrlOpen`, `backButton` (Android), `appRestoredResult`, `edgeGesture` (v9) | https://capacitorjs.com/docs/apis/app |
@@ -30,6 +31,7 @@ All facts were read from official sources on **2026-12-09**. Facts marked ✔✔
 | Environment: Node **22.11.0+**, JDK 17, Android SDK Platform 35, Build-Tools 36.0.0, "latest" Xcode | https://reactnative.dev/docs/set-up-your-environment |
 | Expo SDK 58 (RN 0.88) minimums: **iOS 16.4+**, Xcode 26.4+, Android 7+, compileSdk 37, targetSdk 36 | https://docs.expo.dev/versions/latest/ |
 | reactnative.dev recommends starting new apps with a framework (Expo, `npx create-expo-app@latest`) | https://reactnative.dev/docs/environment-setup |
+| RN 0.88 iOS dependencies: CocoaPods fully supported; SPM is experimental (`npx react-native spm`), planned as default in 0.89. SceneDelegate is required when building with the Xcode 27 / iOS 27 SDK | https://reactnative.dev/blog/2026/10/19/react-native-0.88 |
 | Upgrades: Upgrade Helper (https://react-native-community.github.io/upgrade-helper/). Expo projects upgrade one SDK at a time | https://reactnative.dev/docs/upgrading |
 
 ## 3. Native iOS — Swift / SwiftUI (Tier 1)
@@ -40,6 +42,7 @@ All facts were read from official sources on **2026-12-09**. Facts marked ✔✔
 | App Store Connect upload requirement: since **28 Apr 2026**, builds must use **Xcode 26+ with the iOS 26 SDK**. No Xcode 27 deadline was announced as of 2026-12-09 | https://developer.apple.com/news/upcoming-requirements/ |
 | Swift: **6.4** (15 Sep 2026; 6.4.3 current patch) | https://www.swift.org/blog/ |
 | Required-reason APIs must be declared in privacy manifests for new apps and updates (since 1 May 2024), including in third-party SDKs | https://developer.apple.com/news/upcoming-requirements/ |
+| Privacy manifest (`PrivacyInfo.xcprivacy`) top-level keys: `NSPrivacyTracking`, `NSPrivacyTrackingDomains`, `NSPrivacyCollectedDataTypes`, `NSPrivacyAccessedAPITypes`; entries use `NSPrivacyAccessedAPIType` and `NSPrivacyAccessedAPITypeReasons`. Tip: Apple doc pages that render empty can be read through `https://developer.apple.com/tutorials/data/documentation/<path>.json` | https://developer.apple.com/documentation/bundleresources/privacy-manifest-files |
 | Listed third-party SDKs (including Capacitor, Cordova, Flutter, Hermes, Firebase) need a privacy manifest, and a signature when shipped as binaries | https://developer.apple.com/support/third-party-SDK-requirements/ |
 | App Privacy details are entered in App Store Connect, are required for new apps and updates, must include third-party SDK data, and can change without a new build | https://developer.apple.com/app-store/app-privacy-details/ |
 | TestFlight: up to **100 internal** testers (App Store Connect users) and **10,000 external**. The first build for external testers needs beta App Review. Builds expire after **90 days** | https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/ |
@@ -58,6 +61,8 @@ All facts were read from official sources on **2026-12-09**. Facts marked ✔✔
 | Data safety form is required for all published apps (including closed/open testing and apps collecting no data), with a privacy policy link. Apps only on internal testing are exempt. SDK data collection must be disclosed | https://support.google.com/googleplay/android-developer/answer/10787469 |
 | Staged rollouts apply to updates on production, open and closed tracks. The percentage does not increase automatically. Rollouts can be halted and resumed | https://support.google.com/googleplay/android-developer/answer/6346149 |
 | Every app needs an **IARC** content rating from the Play Console questionnaire | https://support.google.com/googleplay/android-developer/answer/9898843 |
+| Play App Signing is **required** for distribution on Google Play, except for apps created before Aug 2021 | https://developer.android.com/studio/publish/app-signing |
+| `EncryptedSharedPreferences` is **deprecated** (security-crypto 1.1.0). Use Android Keystore (with Tink) for secrets | https://developer.android.com/reference/androidx/security/crypto/EncryptedSharedPreferences |
 | `versionCode`: positive, strictly increasing integer, max **2100000000**, never reusable. `versionName` is user-facing | https://developer.android.com/studio/publish/versioning |
 
 ## 5. Flutter (Tier 2)
@@ -95,10 +100,9 @@ All facts were read from official sources on **2026-12-09**. Facts marked ✔✔
 ## 9. Unverified — do not state as fact
 
 - Any Xcode 27 upload deadline (none announced as of 2026-12-09).
-- Privacy-manifest key names (`NSPrivacyTracking`, `NSPrivacyTrackingDomains`, `NSPrivacyCollectedDataTypes`, `NSPrivacyAccessedAPITypes`). The doc page returned no text when fetched. Skills must open https://developer.apple.com/documentation/bundleresources/privacy-manifest-files in a real browser before relying on them.
+- Required-reason API category names and reason codes (e.g. `NSPrivacyAccessedAPICategoryUserDefaults`): not in the fetched content.
 - Whether guideline 4.8 names "Sign in with Apple" explicitly (part of the page was not read).
 - Bare React Native 0.88 minimum iOS/Android versions (Expo SDK 58 figures are a proxy).
 - Official rule for distinguishing Expo from bare React Native. The framework uses heuristics (`expo` dependency, `app.json`/`app.config.*` with an `expo` key) and labels them heuristics.
 - `@capacitor/core` as a detection marker (inferred, not quoted). Detection relies primarily on `capacitor.config.*`.
 - MASVS v2.1.0 release year and current MASTG version.
-- Whether Play App Signing is mandatory in every case.
