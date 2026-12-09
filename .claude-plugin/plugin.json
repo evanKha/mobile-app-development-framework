@@ -1,0 +1,11 @@
+{
+  "name": "mobile",
+  "displayName": "Mobile App Development Framework",
+  "version": "0.1.0",
+  "description": "Lifecycle framework for mobile apps (idea to store release and maintenance) for greenfield and brownfield projects: skills, specialist agents, platform adapters (Capacitor, React Native, native iOS, Flutter, native Android), project docs and tracking.",
+  "author": {
+    "name": "mobile-app-development-framework contributors"
+  },
+  "license": "MIT",
+  "keywords": ["mobile", "ios", "android", "capacitor", "react-native", "swift", "flutter", "app-store", "google-play", "lifecycle"]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "mobile-app-development-framework",
+  "description": "Marketplace that distributes the Mobile App Development Framework plugin from this repository.",
+  "owner": {
+    "name": "mobile-app-development-framework contributors"
+  },
+  "plugins": [
+    {
+      "name": "mobile",
+      "source": "./",
+      "description": "Mobile app lifecycle framework: idea, product, design, architecture, implementation, QA, security, store release, monitoring and maintenance.",
+      "category": "development"
+    }
+  ]
+}
