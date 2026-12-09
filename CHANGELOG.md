@@ -20,6 +20,7 @@ All notable changes to this framework are documented here. The format follows [K
 - Release templates (release plan, rollback plan with agreed halt and hotfix thresholds, release history, store listing, privacy declarations, iOS and Android checklists) and operations templates (monitoring report, incident, maintenance report). New ID kind `INC-NNN`.
 - Workflows `idea-to-mvp`, `bug-fix`, `modernization`, `app-testing`, `app-release`, `app-maintenance`.
 - `scripts/validate-docs.sh` (command references, cited paths, placeholders, markdown hygiene, workflow index, ADR numbering, dated `Verified:` lines, status counts), run by `validate.sh`, and `tests/scripts/test-validate-docs.sh` with injected-defect negative tests for both validators.
+- Getting-started and commands guides (`docs/guides/`), greenfield and brownfield examples (`examples/`), and a validation report (`docs/validation/`).
 ### Changed
 - The PreToolUse guard also asks before gradle-play-publisher upload and promote tasks and `eas build --auto-submit`.
 - The PreToolUse guard also asks before `flutter`/`dart pub add|remove|upgrade`, `gradlew wrapper`, `expo prebuild --clean`, `cap spm-migration-assistant`, keystore passwords on the command line, `-allowProvisioningUpdates`, `xcodebuild -exportArchive` and `swift package update`.

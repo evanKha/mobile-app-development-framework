@@ -15,8 +15,8 @@ _Last updated: 2026-12-09_
 | 2 | Core framework (shared protocols, init, greenfield/brownfield, templates, tracking, hooks) | PARTIAL: everything built and passing automated tests; slash-command runtime not exercised (CLI auth) |
 | 3 | Mobile engineering (platform adapters, design, architecture, dev, test, security, performance) | PARTIAL: 5 adapters and 15 skills written and structurally validated; skills not exercised in a live session |
 | 4 | Release and operations (iOS/Android release, store prep, monitoring, maintenance, handoff) | PARTIAL: 7 skills, 10 templates and 6 workflows written and structurally validated; no release has been run through them |
-| 5 | Validation (scripts, structural tests, fixtures, link checks) | PARTIAL: `validate-docs.sh` written and wired into `validate.sh`; 10 docs defects and 5 structural defects injected in scratch copies are all caught. shellcheck and Linux still not run |
-| 6 | Finalisation (README, guides, CHANGELOG, validation report) | NOT IMPLEMENTED |
+| 5 | Validation (scripts, structural tests, fixtures, link checks) | COMPLETED for what can run here: `validate-docs.sh` written and wired into `validate.sh`; 10 docs defects and 5 structural defects injected in scratch copies are all caught. shellcheck and Linux still not run |
+| 6 | Finalisation (README, guides, CHANGELOG, validation report) | COMPLETED: README, `docs/guides/`, `examples/`, `docs/validation/VALIDATION-REPORT.md`. Live-session run still pending |
 
 ## Components
 
@@ -40,7 +40,8 @@ _Last updated: 2026-12-09_
 | `scripts/validate.sh` | COMPLETED | Passes on the repo (also runs `validate-docs.sh`); negative tests in `test-validate-docs.sh` catch skill heading, broken link, secret, version mismatch and root `CLAUDE.md` defects (exit 1) |
 | `scripts/validate-docs.sh` | COMPLETED | 8 checks: `/mobile:*` commands resolve to skills, backtick framework paths exist, placeholders known, fences/H1, workflow headings and index, ADR numbering, absolute `Verified:` dates, status counts. `test-validate-docs.sh` 33/33 (15 injected defects, each exit 1). Run by `validate.sh` |
 | tests (`tests/run.sh`, 7 test files) + 6 fixtures | COMPLETED | `tests/run.sh` on 2026-12-09 (macOS, bash 3.2): 7 files, 218 assertions, 0 failed (guard cases extended in Phases 3–4; `test-validate-docs.sh` added in Phase 5). The full run takes about 2 minutes because each negative test copies the repo. shellcheck NOT RUN (not installed) |
-| examples (greenfield, brownfield) | NOT IMPLEMENTED | |
+| examples (greenfield, brownfield) | COMPLETED | `examples/`: output captured from the real scripts on fixtures (2026-12-09); not a live session |
+| guides + validation report | COMPLETED | `docs/guides/GETTING-STARTED.md`, `COMMANDS.md`, `docs/validation/VALIDATION-REPORT.md`; checked by `validate.sh` links |
 
 ## Known open items
 
