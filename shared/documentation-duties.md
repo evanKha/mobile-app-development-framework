@@ -14,6 +14,8 @@ What must be updated, and when. "Update" means editing the project's own files. 
 | User-visible change merged | `CHANGELOG.md` → `Unreleased` |
 | Milestone progress | `tracking/MILESTONES.md`, then `tracking/PROJECT-STATUS.md` |
 | Release activity | `tracking/RELEASE-STATUS.md`, `docs/release/RELEASE-HISTORY.md` |
+| Production incident or monitoring check | `docs/operations/incidents/INC-NNN-<slug>.md` or `docs/operations/monitoring/`, then `tracking/PROJECT-STATUS.md` health |
+| Maintenance check | `docs/operations/maintenance/`, follow-up rows in `tracking/BACKLOG.md` |
 | End of significant work or session | `tracking/CURRENT-FOCUS.md` and a session file in `tracking/sessions/` (run `/mobile:handoff`) |
 
 ## CURRENT-FOCUS.md must always answer

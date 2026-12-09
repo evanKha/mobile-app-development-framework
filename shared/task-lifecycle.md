@@ -25,6 +25,7 @@ Moving backwards is allowed (e.g. TESTING → IN_PROGRESS when a test fails). Re
 | Blocker | `BLK-NNN` | `BLK-002` |
 | Milestone | `M-NN` | `M-03` |
 | ADR | `ADR-NNNN` | `ADR-0005` |
+| Incident | `INC-NNN` | `INC-004` |
 | Release | SemVer of the app | `2.4.0` |
 
 IDs are never reused. Pick the next number by scanning existing IDs in the project.

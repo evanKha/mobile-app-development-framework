@@ -14,8 +14,8 @@ _Last updated: 2026-12-09_
 | 1 | Research and architecture | COMPLETED (structure) / runtime invocation check pending: CLI auth expired on 2026-12-09 |
 | 2 | Core framework (shared protocols, init, greenfield/brownfield, templates, tracking, hooks) | PARTIAL: everything built and passing automated tests; slash-command runtime not exercised (CLI auth) |
 | 3 | Mobile engineering (platform adapters, design, architecture, dev, test, security, performance) | PARTIAL: 5 adapters and 15 skills written and structurally validated; skills not exercised in a live session |
-| 4 | Release and operations (iOS/Android release, store prep, monitoring, maintenance, handoff) | NOT IMPLEMENTED |
-| 5 | Validation (scripts, structural tests, fixtures, link checks) | NOT IMPLEMENTED |
+| 4 | Release and operations (iOS/Android release, store prep, monitoring, maintenance, handoff) | PARTIAL: 7 skills, 10 templates and 6 workflows written and structurally validated; no release has been run through them |
+| 5 | Validation (scripts, structural tests, fixtures, link checks) | PARTIAL: `validate-docs.sh` written and wired into `validate.sh`; 10 docs defects and 5 structural defects injected in scratch copies are all caught. shellcheck and Linux still not run |
 | 6 | Finalisation (README, guides, CHANGELOG, validation report) | NOT IMPLEMENTED |
 
 ## Components
@@ -28,20 +28,18 @@ _Last updated: 2026-12-09_
 | `docs/architecture/FRAMEWORK-ARCHITECTURE.md` + ADR-0001..0007 | COMPLETED | Reviewed against the verified capabilities |
 | `shared/` protocols (safety, gates, evidence, task lifecycle, layout, docs duties, completion report) | COMPLETED | Written; all internal references resolve (`scripts/validate.sh`) |
 | 12 agents | PARTIAL | Structure validated (frontmatter, 10 headings, safety reference) by `scripts/validate.sh`. Not yet exercised in a live session |
-| Skills (20 of 27): project-init, audit, status, handoff, update, idea, research, prd, design, architect, feature, bugfix, implementation, code-review, migrate, test, security, performance-audit, database-design, api-design | PARTIAL | Structure validated (11 headings, name = dir, < 500 lines). The scripts behind them are tested. Live `/mobile:*` invocation not run |
-| Skills (7 of 27): release, deploy, monitor, maintain, app-store-preparation, ios-deployment, android-deployment | NOT IMPLEMENTED | Phase 4. Phase 3 skills already point to `/mobile:release`, `/mobile:deploy` and `/mobile:maintain` |
-| hooks (`hooks/hooks.json`, `scripts/hooks/guard.sh`, `session-context.sh`) | PARTIAL | `tests/scripts/test-guard.sh` 70/70 and `test-status-and-session.sh` pass, with and without jq. Not yet observed firing inside a live Claude Code session |
+| Skills (27 of 27): project-init, audit, status, handoff, update, idea, research, prd, design, architect, feature, bugfix, implementation, code-review, migrate, test, security, performance-audit, database-design, api-design, release, deploy, app-store-preparation, ios-deployment, android-deployment, monitor, maintain | PARTIAL | Structure validated (11 headings, name = dir, < 500 lines). The scripts behind them are tested. Live `/mobile:*` invocation not run |
+| hooks (`hooks/hooks.json`, `scripts/hooks/guard.sh`, `session-context.sh`) | PARTIAL | `tests/scripts/test-guard.sh` 76/76 and `test-status-and-session.sh` pass, with and without jq. Not yet observed firing inside a live Claude Code session |
 | Platform adapters: capacitor, react-native, ios-native (Tier 1, 9 files each); flutter, android-native (Tier 2, 5 files each) | PARTIAL | ~4,300 lines. `scripts/validate.sh` checks file sets, headings, `Verified:` lines and `## Sources`. Facts beyond the research doc were checked with WebFetch on 2026-12-09 and Xcode CLI flags against local Xcode 27.1 `-help`; uncheckable items are listed under Unverified in each adapter. Not yet used against a real app |
-| Workflows (3 of 9): new-app, existing-app, new-feature | COMPLETED | Written; links validated |
-| Workflows (6 of 9): idea-to-mvp, bug-fix, modernization, app-testing, app-release, app-maintenance | NOT IMPLEMENTED | Phase 4 |
+| Workflows (9 of 9): new-app, existing-app, new-feature, idea-to-mvp, bug-fix, modernization, app-testing, app-release, app-maintenance | COMPLETED | Written; links validated; command names cross-checked against the skills' argument hints |
 | Templates: scaffold, greenfield/brownfield overlays, product, specification, architecture, design, audit, session | COMPLETED | Rendered by `init.sh` on all 6 fixtures in `test-init.sh`; no `{{` placeholders left |
 | `scripts/detect-platform.sh` | COMPLETED | `test-detect-platform.sh` 30/30 (6 fixtures × jq/no-jq, versions, JSON) |
 | `scripts/init.sh` | COMPLETED | `test-init.sh` 47/47: dry run writes nothing, create-only, existing CLAUDE.md/BACKLOG kept, AGENTS.md import, PROPOSE for differing managed file, idempotent |
 | `scripts/update.sh` | COMPLETED | `test-update.sh` 17/17: UPDATE/PROPOSE/NEW, distinct backups for back-to-back applies, newest-first rollback restores original |
 | `scripts/status.sh` | COMPLETED | `test-status-and-session.sh` 9/9 |
-| `scripts/validate.sh` | COMPLETED | Passes on the repo; negative test on a scratch copy caught 4 injected defects (exit 1) |
-| `scripts/validate-docs.sh` | NOT IMPLEMENTED | Phase 5 |
-| tests (`tests/run.sh`, 6 test files) + 6 fixtures | COMPLETED | `tests/run.sh` on 2026-12-09 (macOS, bash 3.2): 6 files, 179 assertions, 0 failed (guard cases extended in Phase 3). shellcheck NOT RUN (not installed) |
+| `scripts/validate.sh` | COMPLETED | Passes on the repo (also runs `validate-docs.sh`); negative tests in `test-validate-docs.sh` catch skill heading, broken link, secret, version mismatch and root `CLAUDE.md` defects (exit 1) |
+| `scripts/validate-docs.sh` | COMPLETED | 8 checks: `/mobile:*` commands resolve to skills, backtick framework paths exist, placeholders known, fences/H1, workflow headings and index, ADR numbering, absolute `Verified:` dates, status counts. `test-validate-docs.sh` 33/33 (15 injected defects, each exit 1). Run by `validate.sh` |
+| tests (`tests/run.sh`, 7 test files) + 6 fixtures | COMPLETED | `tests/run.sh` on 2026-12-09 (macOS, bash 3.2): 7 files, 218 assertions, 0 failed (guard cases extended in Phases 3–4; `test-validate-docs.sh` added in Phase 5). The full run takes about 2 minutes because each negative test copies the repo. shellcheck NOT RUN (not installed) |
 | examples (greenfield, brownfield) | NOT IMPLEMENTED | |
 
 ## Known open items
@@ -50,6 +48,6 @@ _Last updated: 2026-12-09_
 2. Plugin icon (`.claude-plugin/icon.png`) is missing. It only matters for submission to Anthropic's directory.
 3. GitHub owner for install commands is unknown. README uses `<owner>`.
 6. `detect-platform.sh` reads only the target root: in a monorepo run it with `--target apps/<app>`. It does not report whether Expo native folders are committed or generated (CNG).
-7. `docs/release/IOS-CHECKLIST.md` and `ANDROID-CHECKLIST.md` are referenced by adapters and agents; their templates come with the Phase 4 release skills.
+7. Store behaviour that could not be verified (review durations, Play tester limits per track, App Store Connect API endpoints for submission and phased release, Apple app preview specs) is marked Unverified in the release skills; the skills re-verify store rules on the day of each release.
 4. shellcheck has not been run (not installed on the dev machine). `scripts/validate.sh` runs it when available.
 5. Tests have only run on macOS bash 3.2. Linux is supported by design (sha256sum fallback) but untested.

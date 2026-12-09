@@ -30,7 +30,7 @@ Get a verified build to users safely and reversibly, with every store requiremen
 - `docs/release/*`, `docs/quality/test-reports/`, `docs/audit/SECURITY.md`, `CHANGELOG.md`.
 - Version and signing configuration files in the iOS and Android projects, fastlane/CI files (names of secrets only).
 - Layout per `${CLAUDE_PLUGIN_ROOT}/shared/project-layout.md`.
-- Platform: read only `${CLAUDE_PLUGIN_ROOT}/platforms/<id>/ADAPTER.md` for the detected platform (release commands and pitfalls).
+- Platform: `${CLAUDE_PLUGIN_ROOT}/platforms/<id>/ADAPTER.md` and `build-release.md` for each detected platform. Cross-platform apps also need the host files `platforms/ios-native/build-release.md` and `platforms/android-native/build-release.md`.
 - Official store pages (Apple upcoming requirements, App Review Guidelines, Play target API and policy pages), re-read at release time.
 
 ## Allowed actions

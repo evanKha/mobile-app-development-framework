@@ -14,7 +14,8 @@ Created in the **application repository** by `/mobile:project-init`. Git-tracked
 │   ├── audit/                    # BASELINE, DEPENDENCIES, TECHNICAL-DEBT, SECURITY (brownfield)
 │   ├── features/                 # FEATURE-INVENTORY (brownfield)
 │   ├── quality/                  # TEST-STRATEGY, test-reports/, code-reviews/, performance/
-│   ├── release/                  # IOS-CHECKLIST, ANDROID-CHECKLIST, RELEASE-HISTORY, ROLLBACK-PLAN
+│   ├── release/                  # RELEASE-PLAN-<version>, IOS-CHECKLIST, ANDROID-CHECKLIST, STORE-LISTING, PRIVACY-DECLARATIONS, RELEASE-HISTORY, ROLLBACK-PLAN
+│   ├── operations/               # monitoring/, incidents/INC-NNN-*, maintenance/
 │   └── decisions/                # ADR-NNNN-*.md
 ├── specs/
 │   ├── features/FEAT-NNN-<slug>/ # requirements, technical-design, acceptance-criteria, tasks

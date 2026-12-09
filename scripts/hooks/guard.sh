@@ -49,6 +49,8 @@ case "$tool" in
       *"-allowProvisioningUpdates"*) reason="lets Xcode create or change signing certificates and profiles (safety rule 2)" ;;
       *"xcodebuild"*"-exportArchive"*) reason="exports an archive; ExportOptions destination=upload sends it to Apple (gate G7)" ;;
       *" swift package update"*) reason="updates Swift package dependencies (safety rule 6)" ;;
+      *"gradlew"*publish*Bundle*|*"gradlew"*publishApps*|*"gradlew"*promoteArtifact*|*"gradlew"*publishListing*) reason="gradle-play-publisher uploads or promotes on Google Play (gates G7/G8)" ;;
+      *"eas build"*--auto-submit*) reason="EAS build with automatic store submission (gate G7)" ;;
       *"drop database"*|*"DROP DATABASE"*|*"DROP TABLE"*|*"drop table"*) reason="destructive database operation (safety rule 4)" ;;
     esac
     ;;

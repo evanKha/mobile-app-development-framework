@@ -157,5 +157,9 @@ else
   pass "no obvious secret material"
 fi
 
+# ---------- 9. Documentation consistency ----------
+if out="$("$FRAMEWORK_ROOT/scripts/validate-docs.sh" 2>&1)"; then pass "validate-docs.sh"
+else fail "validate-docs.sh"; printf '%s\n' "$out" | grep -v '^PASSED' | sed 's/^/  /'; fi
+
 echo
 if [ $fails -eq 0 ]; then echo "validate: all checks passed"; exit 0; else echo "validate: $fails check(s) failed"; exit 1; fi

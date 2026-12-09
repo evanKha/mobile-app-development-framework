@@ -16,7 +16,12 @@ All notable changes to this framework are documented here. The format follows [K
 - Skills `idea`, `research`, `prd`, `design`, `architect`, `feature`, `bugfix`, `implementation`, `code-review`, `migrate`, `test`, `security`, `performance-audit`, `database-design`, `api-design`, with reference checklists.
 - Templates for navigation, UI specs, data flow, database, API contracts, migration plans, code reviews, test strategy and reports, and performance reports.
 - `scripts/validate.sh` checks platform adapter structure.
+- Skills `release`, `deploy`, `app-store-preparation`, `ios-deployment`, `android-deployment`, `monitor`, `maintain` (all 27 skills now exist). `deploy` asks for one approval per action and build and records each approval before acting.
+- Release templates (release plan, rollback plan with agreed halt and hotfix thresholds, release history, store listing, privacy declarations, iOS and Android checklists) and operations templates (monitoring report, incident, maintenance report). New ID kind `INC-NNN`.
+- Workflows `idea-to-mvp`, `bug-fix`, `modernization`, `app-testing`, `app-release`, `app-maintenance`.
+- `scripts/validate-docs.sh` (command references, cited paths, placeholders, markdown hygiene, workflow index, ADR numbering, dated `Verified:` lines, status counts), run by `validate.sh`, and `tests/scripts/test-validate-docs.sh` with injected-defect negative tests for both validators.
 ### Changed
+- The PreToolUse guard also asks before gradle-play-publisher upload and promote tasks and `eas build --auto-submit`.
 - The PreToolUse guard also asks before `flutter`/`dart pub add|remove|upgrade`, `gradlew wrapper`, `expo prebuild --clean`, `cap spm-migration-assistant`, keystore passwords on the command line, `-allowProvisioningUpdates`, `xcodebuild -exportArchive` and `swift package update`.
 - Research notes: Play App Signing requirement, `EncryptedSharedPreferences` deprecation, privacy-manifest key names, Capacitor 9 build tool versions and React Native 0.88 iOS dependency status are now verified.
 

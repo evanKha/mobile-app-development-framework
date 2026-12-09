@@ -49,6 +49,7 @@ Source: https://developer.android.com/topic/performance/app-optimization/enable-
 - Verify the artifact: correct `applicationId`, `versionCode`, `versionName`, `targetSdk`, signed with the upload key (`signingReport` / bundle inspection), not debuggable.
 - Smoke-test the minified build on a device before upload: R8 issues appear only there.
 - Keep the R8 mapping file of every released build with the release record; obfuscated crash reports need it.
+- For bundles built with AGP 4.1+, Play takes the deobfuscation (mapping) file from the AAB; native debug symbols are controlled by `android.defaultConfig.ndk.debugSymbolLevel` (verified 2026-12-09, https://support.google.com/googleplay/android-developer/answer/9848633).
 
 ## 5. Play Console prerequisites (checked at gate G6)
 | Item | Rule | Source (verified 2026-12-09) |
@@ -79,10 +80,10 @@ Source: https://support.google.com/googleplay/android-developer/answer/6346149 (
 
 ## Unverified
 - Default output paths of the AAB and R8 mapping file (commonly `app/build/outputs/bundle/<variant>/` and `app/build/outputs/mapping/<variant>/mapping.txt`); read them from the build.
-- How and whether to upload the R8 mapping (deobfuscation) file to Play for each release; check the current Play Console help before relying on it.
 - Tester limits per testing track, review durations, and whether internal-track builds are reviewed.
 
 ## Sources
+- https://support.google.com/googleplay/android-developer/answer/9848633
 - https://developer.android.com/studio/publish/versioning
 - https://developer.android.com/google/play/requirements/target-sdk
 - https://developer.android.com/guide/app-bundle

@@ -4,7 +4,7 @@
 |---|---|---|
 | `scaffold/` | `scripts/init.sh` | Copied into the app repo for both modes (create-only) |
 | `greenfield/`, `brownfield/` | `scripts/init.sh` | Mode overlays. A file here replaces the `scaffold/` file at the same path, or adds a new one |
-| `product/`, `specification/`, `architecture/`, `design/`, `audit/`, `quality/`, `tracking/` | Skills | Document structures that Claude fills in. Never copied blindly |
+| `product/`, `specification/`, `architecture/`, `design/`, `audit/`, `quality/`, `release/`, `operations/`, `tracking/` | Skills | Document structures that Claude fills in. Never copied blindly |
 
 ## Document templates by skill
 
@@ -26,6 +26,13 @@
 | `quality/TEST-STRATEGY.md`, `TEST-REPORT.md` | `/mobile:test` | `docs/quality/` |
 | `quality/CODE-REVIEW.md` | `/mobile:code-review` | `docs/quality/code-reviews/` |
 | `quality/PERFORMANCE-REPORT.md` | `/mobile:performance-audit` | `docs/quality/performance/` |
+| `release/RELEASE-PLAN.md`, `ROLLBACK-PLAN.md` | `/mobile:release` | `docs/release/RELEASE-PLAN-<version>.md`, `docs/release/ROLLBACK-PLAN.md` |
+| `release/RELEASE-HISTORY.md` | `/mobile:release`, `/mobile:deploy` | `docs/release/RELEASE-HISTORY.md` |
+| `release/STORE-LISTING.md`, `PRIVACY-DECLARATIONS.md` | `/mobile:app-store-preparation` | `docs/release/` |
+| `release/IOS-CHECKLIST.md` | `/mobile:ios-deployment` (readiness) | `docs/release/IOS-CHECKLIST.md` |
+| `release/ANDROID-CHECKLIST.md` | `/mobile:android-deployment` (readiness) | `docs/release/ANDROID-CHECKLIST.md` |
+| `operations/MONITORING-REPORT.md`, `INCIDENT.md` | `/mobile:monitor` | `docs/operations/monitoring/`, `docs/operations/incidents/INC-NNN-<slug>.md` |
+| `operations/MAINTENANCE-REPORT.md` | `/mobile:maintain` | `docs/operations/maintenance/` |
 | `tracking/SESSION.md` | `/mobile:handoff` | `tracking/sessions/` |
 
 Placeholders that `init.sh` substitutes: `{{PROJECT_NAME}}`, `{{DATE}}`, `{{MODE}}`, `{{PLATFORMS}}`, `{{FRAMEWORK_VERSION}}`.
