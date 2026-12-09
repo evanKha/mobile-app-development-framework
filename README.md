@@ -2,7 +2,9 @@
 
 A Claude Code plugin (`/mobile:*`) for building and maintaining mobile apps across the whole lifecycle: idea, research, product definition, UI/UX, architecture, implementation, testing, security, App Store and Google Play release, monitoring and maintenance. It supports **greenfield** apps and **brownfield** integration into existing apps, for Capacitor, React Native, native iOS (Swift/SwiftUI), Flutter and native Android.
 
-> **Status: 0.1.0, under construction.** Only the plugin manifests, research and architecture exist so far. Skills, agents and scripts are not implemented yet. See [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md).
+> **Status: 0.1.0 + Phase 2 (unreleased), under construction.** Core framework is in place: shared protocols, 12 agents, 5 of 27 skills (`project-init`, `audit`, `status`, `handoff`, `update`), templates, scripts, hooks and tests. Platform adapters and the remaining skills are not implemented yet. See [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md).
+>
+> Run the checks: `./scripts/validate.sh` and `./tests/run.sh`.
 
 ## Install (once skills exist)
 

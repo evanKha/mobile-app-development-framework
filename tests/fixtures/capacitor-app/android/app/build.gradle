@@ -1,0 +1,10 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "com.example.fixture.capacitor"
+    defaultConfig {
+        applicationId "com.example.fixture.capacitor"
+        versionCode 12
+        versionName "1.2.0"
+    }
+}

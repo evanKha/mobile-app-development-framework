@@ -1,0 +1,44 @@
+# Project knowledge layout
+
+Created in the **application repository** by `/mobile:project-init`. Git-tracked project documentation is the source of truth. Conversation history and Claude auto memory are supplementary only.
+
+```
+<app repo>/
+├── CLAUDE.md                     # created only if absent; short; imports AGENTS.md if present
+├── .claude/rules/mobile-framework.md   # framework-managed rules (always loaded)
+├── .mobile-framework/            # framework bookkeeping: config, managed-files.tsv, backups, proposals
+├── docs/
+│   ├── product/                  # VISION, IDEA-BRIEF, MARKET-RESEARCH, PRD, MVP
+│   ├── architecture/             # OVERVIEW, TECHNICAL-STACK, CODEBASE-MAP, DATA-FLOW, API-CONTRACTS, DATABASE
+│   ├── design/                   # USER-FLOWS, NAVIGATION, DESIGN-SYSTEM, ui-specifications/
+│   ├── audit/                    # BASELINE, DEPENDENCIES, TECHNICAL-DEBT, SECURITY (brownfield)
+│   ├── features/                 # FEATURE-INVENTORY (brownfield)
+│   ├── quality/                  # TEST-STRATEGY, test-reports/
+│   ├── release/                  # IOS-CHECKLIST, ANDROID-CHECKLIST, RELEASE-HISTORY, ROLLBACK-PLAN
+│   └── decisions/                # ADR-NNNN-*.md
+├── specs/
+│   ├── features/FEAT-NNN-<slug>/ # requirements, technical-design, acceptance-criteria, tasks
+│   ├── bugs/BUG-NNN-<slug>.md
+│   └── technical/                # cross-cutting technical specs
+├── plans/
+│   ├── roadmap/ROADMAP.md
+│   └── implementation/PLAN-NNN-<slug>.md
+├── tracking/
+│   ├── PROJECT-STATUS.md  CURRENT-FOCUS.md  BACKLOG.md
+│   ├── MILESTONES.md  BLOCKERS.md  RELEASE-STATUS.md
+│   └── sessions/YYYY-MM-DD-<topic>.md
+└── CHANGELOG.md
+```
+
+## Session read order
+At the start of a session, read in this order and stop when you have enough context for the task:
+1. `CLAUDE.md` and `.claude/rules/mobile-framework.md` (loaded automatically)
+2. `tracking/CURRENT-FOCUS.md`
+3. `tracking/PROJECT-STATUS.md`
+4. `tracking/BLOCKERS.md`
+5. `docs/architecture/OVERVIEW.md` and `docs/architecture/TECHNICAL-STACK.md`
+6. The spec and plan referenced by the current focus
+7. The latest file in `tracking/sessions/`
+
+## Document templates
+Templates for every document live in the plugin under `${CLAUDE_PLUGIN_ROOT}/templates/`. Copy the template structure and fill it. Delete guidance comments (`<!-- … -->`) once a section is filled. Keep sections that do not apply, with "N/A — <reason>".

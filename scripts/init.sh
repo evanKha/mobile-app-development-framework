@@ -1,0 +1,143 @@
+#!/usr/bin/env bash
+# Initialise the framework's project knowledge structure in an application repository.
+#
+# Usage:
+#   init.sh --target DIR --mode greenfield|brownfield [--name NAME] [--platforms "a b"] [--apply]
+#
+# Default is a DRY RUN: it prints the plan and writes nothing.
+# With --apply it is CREATE-ONLY: an existing file is never overwritten.
+#   - Existing CLAUDE.md / .claude/CLAUDE.md is kept untouched.
+#   - A new CLAUDE.md imports AGENTS.md when AGENTS.md exists (so it keeps loading).
+#   - An existing framework-managed file that differs gets a *.proposed copy instead.
+# Exit codes: 0 success, 1 usage or environment error.
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+. "$SCRIPT_DIR/lib/common.sh"
+
+TARGET=""; MODE=""; NAME=""; PLATFORMS=""; APPLY=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --target) TARGET="${2:-}"; shift 2 ;;
+    --mode) MODE="${2:-}"; shift 2 ;;
+    --name) NAME="${2:-}"; shift 2 ;;
+    --platforms) PLATFORMS="${2:-}"; shift 2 ;;
+    --apply) APPLY=1; shift ;;
+    --dry-run) APPLY=0; shift ;;
+    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    *) die "unknown argument: $1" ;;
+  esac
+done
+
+[ -n "$TARGET" ] || die "--target is required"
+case "$MODE" in greenfield|brownfield) ;; *) die "--mode must be greenfield or brownfield" ;; esac
+TARGET="$(abs_dir "$TARGET")"
+[ "$TARGET" != "$FRAMEWORK_ROOT" ] || die "refusing to initialise the framework repository itself"
+[ -w "$TARGET" ] || die "target is not writable: $TARGET"
+
+if [ -z "$PLATFORMS" ]; then
+  PLATFORMS="$("$SCRIPT_DIR/detect-platform.sh" --target "$TARGET" | sed -n 's/^platforms: //p')"
+fi
+[ -n "$NAME" ] || NAME="$(basename "$TARGET")"
+
+P_NAME="$NAME"; P_MODE="$MODE"; P_PLATFORMS="$PLATFORMS"
+P_DATE="$(date -u +%Y-%m-%d)"
+
+META_DIR="$TARGET/.mobile-framework"
+TSV="$META_DIR/managed-files.tsv"
+CONFIG="$META_DIR/config"
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/mobile-init.XXXXXX")"
+trap 'rm -rf "$TMP"' EXIT
+
+n_create=0; n_skip=0; n_keep=0; n_propose=0
+prefix=""; [ "$APPLY" -eq 1 ] || prefix="[dry-run] "
+
+say() { printf '%s%-8s %s\n' "$prefix" "$1" "$2"; }
+
+record() { # rel source sha policy
+  [ "$APPLY" -eq 1 ] || return 0
+  mkdir -p "$META_DIR"
+  if [ ! -f "$TSV" ]; then
+    printf '# path\ttemplate\tsha256_at_write\tpolicy\tframework_version\n' > "$TSV"
+  fi
+  if ! cut -f1 "$TSV" | grep -Fxq "$1"; then
+    printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" "$FRAMEWORK_VERSION" >> "$TSV"
+  fi
+}
+
+write_file() { # src_rendered dest
+  [ "$APPLY" -eq 1 ] || return 0
+  mkdir -p "$(dirname "$2")"
+  cp "$1" "$2"
+}
+
+printf '%sTarget: %s\n%sMode: %s · Platforms: %s · Framework: %s\n\n' "$prefix" "$TARGET" "$prefix" "$MODE" "$PLATFORMS" "$FRAMEWORK_VERSION"
+
+while IFS= read -r rel; do
+  [ -n "$rel" ] || continue
+  src="$(template_source "$MODE" "$rel")"
+  policy="$(file_policy "$rel")"
+  rendered="$TMP/rendered"
+  render_template "$FRAMEWORK_ROOT/$src" > "$rendered"
+  dest="$TARGET/$rel"
+
+  if [ "$rel" = "CLAUDE.md" ]; then
+    if [ -f "$TARGET/CLAUDE.md" ] || [ -f "$TARGET/.claude/CLAUDE.md" ]; then
+      say KEEP "CLAUDE.md (existing project instructions preserved; framework rules load from .claude/rules/mobile-framework.md)"
+      n_keep=$((n_keep + 1)); continue
+    fi
+    if [ -f "$TARGET/AGENTS.md" ]; then
+      { printf '@AGENTS.md\n\n'; cat "$rendered"; } > "$TMP/claude"
+      mv "$TMP/claude" "$rendered"
+      say CREATE "CLAUDE.md (imports existing AGENTS.md so it keeps loading)"
+    else
+      say CREATE "CLAUDE.md"
+    fi
+    write_file "$rendered" "$dest"; record "$rel" "$src" "$(sha256_file "$rendered")" "$policy"
+    n_create=$((n_create + 1)); continue
+  fi
+
+  if [ -e "$dest" ]; then
+    if [ -f "$dest" ] && cmp -s "$rendered" "$dest"; then
+      say SKIP "$rel (identical)"; n_skip=$((n_skip + 1))
+    elif [ "$policy" = managed ]; then
+      say PROPOSE "$rel exists and differs → .mobile-framework/proposals/$rel.proposed"
+      if [ "$APPLY" -eq 1 ]; then
+        mkdir -p "$(dirname "$META_DIR/proposals/$rel")"
+        cp "$rendered" "$META_DIR/proposals/$rel.proposed"
+      fi
+      n_propose=$((n_propose + 1))
+    else
+      say SKIP "$rel (exists; kept unchanged)"; n_skip=$((n_skip + 1))
+    fi
+    continue
+  fi
+
+  say CREATE "$rel"
+  write_file "$rendered" "$dest"; record "$rel" "$src" "$(sha256_file "$rendered")" "$policy"
+  n_create=$((n_create + 1))
+done <<EOF
+$(template_paths "$MODE")
+EOF
+
+if [ "$APPLY" -eq 1 ]; then
+  mkdir -p "$META_DIR"
+  if [ ! -f "$CONFIG" ]; then
+    {
+      printf '# Mobile App Development Framework project config (KEY=VALUE, not executed)\n'
+      printf 'project_name=%s\n' "$NAME"
+      printf 'mode=%s\n' "$MODE"
+      printf 'platforms=%s\n' "$PLATFORMS"
+      printf 'framework_version=%s\n' "$FRAMEWORK_VERSION"
+      printf 'initialized=%s\n' "$P_DATE"
+    } > "$CONFIG"
+    say CREATE ".mobile-framework/config"
+  else
+    say SKIP ".mobile-framework/config (exists; re-run creates missing files only)"
+  fi
+  [ -f "$META_DIR/.gitignore" ] || printf 'backups/\n' > "$META_DIR/.gitignore"
+fi
+
+printf '\n%sSummary: %d create, %d skip, %d keep, %d propose\n' "$prefix" "$n_create" "$n_skip" "$n_keep" "$n_propose"
+if [ "$APPLY" -eq 0 ]; then
+  printf 'No files were written. Re-run with --apply after approval (gate GI).\n'
+fi
