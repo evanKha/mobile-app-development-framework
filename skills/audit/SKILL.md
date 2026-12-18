@@ -63,6 +63,9 @@ Follows `${CLAUDE_PLUGIN_ROOT}/shared/safety-rules.md`. Specific to audits: read
 
 ## Documentation updates
 - The artifacts above.
+- `CLAUDE.md` "Project facts": the build, test, lint/typecheck and run commands found and run in validation, with their result word. If `CLAUDE.md` existed before init, propose the lines and edit only with approval.
+- Optional, only for capabilities the user names: seed `specs/capabilities/<domain>/spec.md` (template `${CLAUDE_PLUGIN_ROOT}/templates/specification/CAPABILITY-SPEC.md`) with requirements whose behaviour is **confirmed** by code read or tests, each citing its evidence. Inferred behaviour stays in FEATURE-INVENTORY. Otherwise living specs grow change by change.
+- `docs/knowledge/LEARNINGS.md`: anything that cost time during validation (missing toolchain step, required environment variable names, a command that only works with a flag).
 - `tracking/PROJECT-STATUS.md`: phase "Baseline established" (or "Re-audited <date>"), health based on validation results.
 - `tracking/CURRENT-FOCUS.md`: next actions agreed with the user.
 - `tracking/BACKLOG.md`: only the follow-up tasks the user wants tracked.

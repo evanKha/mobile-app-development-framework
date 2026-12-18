@@ -11,6 +11,7 @@ Summary of decisions taken in Phase 1 (2026-12-09). The full reasoning lives in 
 | [ADR-0005](../architecture/decisions/ADR-0005-platform-adapters.md) | Platform knowledge lives in `platforms/<id>/`, loaded after detection. Capacitor, React Native and native iOS get full depth | Accepted |
 | [ADR-0006](../architecture/decisions/ADR-0006-safe-project-updates.md) | Project-side files are updated through a checksum manifest with backup, proposal files and rollback | Accepted |
 | [ADR-0007](../architecture/decisions/ADR-0007-script-portability.md) | Scripts target macOS bash 3.2 + POSIX tools. `jq` is optional and nothing else is required | Accepted |
+| [ADR-0008](../architecture/decisions/ADR-0008-living-capability-specs.md) | Living capability specs in `specs/capabilities/`, changed only by archiving a feature or bug delta (ADDED / MODIFIED / REMOVED); project specs are validated by script | Accepted |
 
 ## Defaults chosen without asking (non-critical, reversible)
 

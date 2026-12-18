@@ -5,6 +5,7 @@ _Last updated: {{DATE}}_
 - **Current task:** Product discovery for {{PROJECT_NAME}}
 - **Objective:** Capture the idea, problem, audience and constraints so the product can be defined.
 - **State:** IN_PROGRESS
+- **Feature step:** — (not in a feature: product discovery) <!-- FEAT-NNN step N/9 (see /mobile:feature); written by /mobile:feature and read when resuming -->
 - **Files being modified:** `docs/product/IDEA-BRIEF.md`
 
 ## Work completed

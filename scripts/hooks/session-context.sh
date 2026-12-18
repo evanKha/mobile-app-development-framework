@@ -16,7 +16,13 @@ if [ -f "$dir/tracking/BLOCKERS.md" ]; then
 fi
 
 echo "Mobile framework project (initialised with framework ${ver:-unknown})."
+status="$dir/tracking/PROJECT-STATUS.md"
+if [ -f "$status" ]; then
+  echo "Phase: $(field "$status" Phase) — active milestone: $(field "$status" 'Active milestone')"
+fi
 echo "Current task: $(field "$focus" 'Current task') — state: $(field "$focus" State)"
+step="$(field "$focus" 'Feature step')"
+case "$step" in ""|"—"*) ;; *) echo "Feature step: $step" ;; esac
 echo "Next actions:"
 awk '/^## Next actions/{f=1;next} /^## /{f=0} f && /^[0-9]+\./{print "  " $0; if (++n==3) exit}' "$focus" 2>/dev/null
 echo "Open blockers: ${blockers:-0}. Before working, read tracking/CURRENT-FOCUS.md and follow the read order in .claude/rules/mobile-framework.md."

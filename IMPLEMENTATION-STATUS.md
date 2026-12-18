@@ -36,10 +36,12 @@ _Last updated: 2026-12-18_
 | `scripts/detect-platform.sh` | COMPLETED | `test-detect-platform.sh` 57/57 (10 fixtures × jq/no-jq, versions, JSON, unsupported stacks, monorepo candidates) |
 | `scripts/init.sh` | COMPLETED | `test-init.sh` 47/47: dry run writes nothing, create-only, existing CLAUDE.md/BACKLOG kept, AGENTS.md import, PROPOSE for differing managed file, idempotent |
 | `scripts/update.sh` | COMPLETED | `test-update.sh` 17/17: UPDATE/PROPOSE/NEW, distinct backups for back-to-back applies, newest-first rollback restores original |
-| `scripts/status.sh` | COMPLETED | `test-status-and-session.sh` 9/9 |
+| `scripts/status.sh` | COMPLETED | `test-status-and-session.sh` 22/22 (counts, milestone progress, spec/BACKLOG drift, knowledge gaps incl. git-based staleness, hook phase and feature step) |
 | `scripts/validate.sh` | COMPLETED | Passes on the repo (also runs `validate-docs.sh`); negative tests in `test-validate-docs.sh` catch skill heading, broken link, secret, version mismatch and root `CLAUDE.md` defects (exit 1) |
 | `scripts/validate-docs.sh` | COMPLETED | 8 checks: `/mobile:*` commands resolve to skills, backtick framework paths exist, placeholders known, fences/H1, workflow headings and index, ADR numbering, absolute `Verified:` dates, status counts. `test-validate-docs.sh` 33/33 (15 injected defects, each exit 1). Run by `validate.sh` |
-| tests (`tests/run.sh`, 7 test files) + 10 fixtures | COMPLETED | `tests/run.sh` on 2026-12-18 (macOS, bash 3.2): 7 files, 253 assertions, 0 failed (guard cases extended in Phases 3–4; `test-validate-docs.sh` added in Phase 5). The full run takes about 2 minutes because each negative test copies the repo. shellcheck NOT RUN (not installed) |
+| `scripts/validate-specs.sh` | COMPLETED | `test-specs.sh`: valid project, 10 injected defects (ADDED of existing, REMOVED of missing, scenario without THEN, bad task status, AC format, duplicate and misplaced IDs, missing scenario, comments ignored), unknown ID, `--strict`, `--json`, parallel changes |
+| `scripts/spec-archive.sh` | COMPLETED | `test-specs.sh`: refuses open tasks, unverified bugs and re-runs; dry run writes nothing; apply merges ADDED/MODIFIED (in place)/REMOVED, change log, Archived status; bug delta creates a new capability |
+| tests (`tests/run.sh`, 8 test files) + 10 fixtures | COMPLETED | `tests/run.sh` on 2026-12-18 (macOS, bash 3.2): 8 files, 308 assertions, 0 failed (guard cases extended in Phases 3–4; `test-validate-docs.sh` added in Phase 5; `test-specs.sh` added with ADR-0008). The full run takes about 2 minutes because each negative test copies the repo. shellcheck NOT RUN (not installed) |
 | examples (greenfield, brownfield) | COMPLETED | `examples/`: output captured from the real scripts on fixtures (2026-12-09); not a live session |
 | guides + validation report | COMPLETED | `docs/guides/GETTING-STARTED.md`, `COMMANDS.md`, `docs/validation/VALIDATION-REPORT.md`; checked by `validate.sh` links |
 

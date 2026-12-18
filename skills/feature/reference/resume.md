@@ -7,7 +7,7 @@ The files decide where work continues, not memory of an earlier conversation. Re
 |---|---|
 | `FEAT-NNN` | `specs/features/FEAT-NNN-*/` |
 | `TASK-NNN` | `grep -l "### TASK-NNN" specs/features/*/tasks.md tracking/BACKLOG.md`, then its `**Feature:**` line |
-| empty | `tracking/CURRENT-FOCUS.md` "Current task" and "Feature step" lines |
+| empty | `tracking/CURRENT-FOCUS.md` "Current task" and "Feature step" lines (the template has both) |
 
 Not found → say so and list the active features from `tracking/PROJECT-STATUS.md`. Never create a second folder for an ID that exists.
 

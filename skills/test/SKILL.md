@@ -37,6 +37,7 @@ Also needed: the build or commit under test, available simulators, emulators and
    - Test pyramid per platform from the adapter: unit, component/widget, integration, end-to-end/UI, manual device checks. Say which layer owns which risk.
    - Device and OS matrix derived from the project's minimum and target OS versions (read from build files, not assumed), screen classes, and low-end devices. Mark which rows need a real device.
    - Mobile scenarios from the reference catalogue: offline and flaky network, permissions, deep links and push taps, lifecycle and process death, upgrade from the previous version, locale, dark mode, font scaling.
+   - Regression scope for a feature or bug: every requirement listed as MODIFIED or REMOVED in its "Capability changes", plus the scenarios of the affected requirements in `specs/capabilities/<domain>/spec.md`.
    - Accessibility checks per platform (see reference) mapped to WCAG 2.2 where relevant.
    - Entry and exit criteria, including what G5 requires.
    Ask the user to approve the strategy before it is used for G5.
@@ -75,6 +76,8 @@ Follows `${CLAUDE_PLUGIN_ROOT}/shared/safety-rules.md`. Never run tests against 
 
 ## Documentation updates
 - `docs/quality/TEST-STRATEGY.md`, `docs/quality/test-reports/*`.
+- `CLAUDE.md` "Project facts" Test line when the test commands were discovered or changed (approval first if `CLAUDE.md` predates the framework).
+- `docs/knowledge/LEARNINGS.md` "Tests" rows for flaky, slow or environment-dependent tests, with the run that showed it.
 - Task records and `tracking/BACKLOG.md` rows for state changes.
 - `tracking/BLOCKERS.md` when a missing device, toolchain or credential blocks testing.
 - `tracking/PROJECT-STATUS.md` decision log for G5 and strategy approval.

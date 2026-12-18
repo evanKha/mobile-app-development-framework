@@ -23,7 +23,7 @@ Give an accurate, file-based status of the project without relying on conversati
 
 ## Workflow
 1. Run the status script and read its output.
-2. `brief`: summarise phase, health, current task and state, next actions, task counts, open blockers, latest session, framework version note.
+2. `brief`: summarise phase, health, current task and state, feature step, next actions, task counts, milestone progress (tasks DONE / total per milestone, from the script), open blockers, knowledge gaps, latest session, framework version note.
 3. `full`: also check consistency and list every problem found:
    - The task in CURRENT-FOCUS exists in BACKLOG (or a feature `tasks.md`) with the same state.
    - Every `BLOCKED` task has an `OPEN` blocker row, and every `OPEN` blocker references an existing task.
@@ -31,6 +31,10 @@ Give an accurate, file-based status of the project without relying on conversati
    - `PROJECT-STATUS` "Last updated" is not older than the newest session file.
    - The active milestone exists in MILESTONES.
    - The RELEASE-STATUS stage is consistent with the gate checkboxes.
+   - Tasks reported "Not in BACKLOG" or "State mismatch" by the script: name each and say which record has evidence (fix only with the user's go-ahead).
+   - Milestones: every feature in an ACTIVE milestone's scope has a spec folder or a PRD entry; a milestone past its target date that is not DONE is flagged for re-planning (`/mobile:prd roadmap`), never silently re-dated.
+   - Specs: run `"${CLAUDE_PLUGIN_ROOT}/scripts/validate-specs.sh" --target .` and list its errors and warnings; flag DONE features whose spec is not Archived (delta not merged into `specs/capabilities/`).
+   - Knowledge: every "Knowledge gaps" line from the script, plus OVERVIEW and TECHNICAL-STACK versions compared with `detect-platform.sh` output; recommend the skill that owns each document (`/mobile:audit stack`, `/mobile:architect review`, `/mobile:feature` step 9).
 4. Recommend one next action, based on CURRENT-FOCUS next actions, blockers and gates.
 
 ## Agent delegation

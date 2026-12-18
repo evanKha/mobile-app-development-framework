@@ -26,6 +26,8 @@ Moving backwards is allowed (e.g. TESTING → IN_PROGRESS when a test fails). Re
 | Milestone | `M-NN` | `M-03` |
 | ADR | `ADR-NNNN` | `ADR-0005` |
 | Incident | `INC-NNN` | `INC-004` |
+| Learning | `L-NNN` | `L-012` |
+| Requirement (living spec) | `REQ-<DOMAIN>-NNN` | `REQ-AUTH-004` |
 | Release | SemVer of the app | `2.4.0` |
 
 IDs are never reused. Pick the next number by scanning existing IDs in the project.

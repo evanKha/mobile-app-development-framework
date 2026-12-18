@@ -5,6 +5,7 @@ _Last updated: {{DATE}}_
 - **Current task:** Baseline audit of the existing app
 - **Objective:** Understand and document the existing system before changing anything.
 - **State:** IN_PROGRESS
+- **Feature step:** — (not in a feature: baseline audit) <!-- FEAT-NNN step N/9 (see /mobile:feature); written by /mobile:feature and read when resuming -->
 - **Files being modified:** `docs/audit/*`, `docs/architecture/*`, `docs/features/FEATURE-INVENTORY.md`
 
 ## Work completed

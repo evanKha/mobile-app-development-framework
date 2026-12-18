@@ -55,6 +55,7 @@ Run `/mobile:feature` for each feature of the first milestone. It writes the spe
 ## Phase 8: Start development
 - Only after G1, G2 and G3 for the slice and GS for its specs.
 - Project scaffolding (e.g. `npm create`, `npx cap init`, Xcode project creation, `npx create-expo-app`) installs dependencies and creates files, so ask for approval first, showing the exact commands and versions, verified against official docs on the day.
+- After scaffolding is applied: create `docs/architecture/CODEBASE-MAP.md` from `${CLAUDE_PLUGIN_ROOT}/templates/architecture/CODEBASE-MAP.md` and fill `CLAUDE.md` "Project facts" with the build, test, lint and run commands of the new project, each run once with its result word.
 - Set `tracking/CURRENT-FOCUS.md` to the first `READY` task. Implementation follows the feature workflow (`${CLAUDE_PLUGIN_ROOT}/workflows/new-feature.md`).
 
 ## Exit criteria for greenfield initialisation

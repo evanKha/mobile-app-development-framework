@@ -11,3 +11,5 @@ Read `tracking/CURRENT-FOCUS.md` first, then follow the read order in `.claude/r
 - Build: <!-- e.g. npm run build && npx cap sync -->
 - Test: <!-- e.g. npm test -->
 - Lint / typecheck: <!-- e.g. npm run lint && npx tsc --noEmit -->
+- Run locally: <!-- e.g. npx cap run ios, npm run android -->
+- Learnings: `docs/knowledge/LEARNINGS.md`

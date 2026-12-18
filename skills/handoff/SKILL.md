@@ -49,7 +49,7 @@ Optional: `mobile:technical-writer` for wording and consistency on large session
 Follows `${CLAUDE_PLUGIN_ROOT}/shared/safety-rules.md`. Writes only tracking files. Never commits or pushes without being asked.
 
 ## Documentation updates
-The artifacts above are the documentation update.
+The artifacts above are the documentation update. In addition, ask whether the session taught anything that will matter again (build quirk, flaky test, platform behaviour, process) and add it to `docs/knowledge/LEARNINGS.md` with evidence; the session file links to the new rows.
 
 ## Completion report
 Use `${CLAUDE_PLUGIN_ROOT}/shared/completion-report.md`: list the files written and quote the "Next actions" from CURRENT-FOCUS.

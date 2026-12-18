@@ -12,13 +12,15 @@ Created in the **application repository** by `/mobile:project-init`. Git-tracked
 │   ├── architecture/             # OVERVIEW, TECHNICAL-STACK, CODEBASE-MAP, DATA-FLOW, API-CONTRACTS, DATABASE
 │   ├── design/                   # USER-FLOWS, NAVIGATION, DESIGN-SYSTEM, ui-specifications/FEAT-NNN-<screen>.md
 │   ├── audit/                    # BASELINE, DEPENDENCIES, TECHNICAL-DEBT, SECURITY (brownfield)
-│   ├── features/                 # FEATURE-INVENTORY (brownfield)
+│   ├── features/                 # FEATURE-INVENTORY (brownfield baseline; both modes after each shipped feature)
 │   ├── quality/                  # TEST-STRATEGY, test-reports/, code-reviews/, performance/
 │   ├── release/                  # RELEASE-PLAN-<version>, IOS-CHECKLIST, ANDROID-CHECKLIST, STORE-LISTING, PRIVACY-DECLARATIONS, RELEASE-HISTORY, ROLLBACK-PLAN
 │   ├── operations/               # monitoring/, incidents/INC-NNN-*, maintenance/
-│   └── decisions/                # ADR-NNNN-*.md
+│   ├── decisions/                # ADR-NNNN-*.md
+│   └── knowledge/                # LEARNINGS (build, tests, platform quirks, recurring root causes)
 ├── specs/
-│   ├── features/FEAT-NNN-<slug>/ # requirements, technical-design, acceptance-criteria, tasks
+│   ├── capabilities/<domain>/spec.md  # living specs: how the app behaves today (REQ-<DOMAIN>-NNN + scenarios)
+│   ├── features/FEAT-NNN-<slug>/ # requirements (with Capability changes delta), technical-design, acceptance-criteria, tasks
 │   ├── bugs/BUG-NNN-<slug>.md
 │   └── technical/                # cross-cutting technical specs
 ├── plans/
@@ -37,9 +39,10 @@ At the start of a session, read in this order and stop when you have enough cont
 2. `tracking/CURRENT-FOCUS.md`
 3. `tracking/PROJECT-STATUS.md`
 4. `tracking/BLOCKERS.md`
-5. `docs/architecture/OVERVIEW.md` and `docs/architecture/TECHNICAL-STACK.md`
-6. The spec and plan referenced by the current focus
-7. The latest file in `tracking/sessions/`
+5. `docs/architecture/OVERVIEW.md` and `docs/architecture/TECHNICAL-STACK.md` (and `CODEBASE-MAP.md` when touching code)
+6. `docs/knowledge/LEARNINGS.md`, sections relevant to the task
+7. The spec and plan referenced by the current focus, and `specs/capabilities/<domain>/spec.md` for the capabilities it changes
+8. The latest file in `tracking/sessions/`
 
 ## Document templates
 Templates for every document live in the plugin under `${CLAUDE_PLUGIN_ROOT}/templates/`. Copy the template structure and fill it. Delete guidance comments (`<!-- … -->`) once a section is filled. Keep sections that do not apply, with "N/A — <reason>".

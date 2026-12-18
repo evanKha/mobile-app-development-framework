@@ -1,8 +1,8 @@
 # FEAT-NNN: <title> — acceptance criteria and tests
 
-| ID | Criterion (Given / When / Then) | Test type | Test location | Evidence |
-|---|---|---|---|---|
-| AC-1 | | unit / integration / e2e / manual-device | | <!-- filled when verified --> |
+| ID | Requirement | Criterion (Given / When / Then) | Test type | Test location | Evidence |
+|---|---|---|---|---|---|
+| AC-1 | REQ-<DOMAIN>-NNN | | unit / integration / e2e / manual-device | | <!-- filled when verified --> |
 
 ## Device and OS matrix
 | Device / simulator | OS | Required? |
@@ -14,4 +14,4 @@
 - [ ] Contrast and touch targets per platform guidelines
 
 ## Regression scope
-<!-- Existing features that must be re-tested. -->
+<!-- Existing features that must be re-tested. Start from every MODIFIED and REMOVED requirement in the Capability changes of requirements.md. -->

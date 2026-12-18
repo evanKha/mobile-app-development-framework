@@ -58,7 +58,7 @@ Read the agent file before delegating; agents refuse tasks that are not `READY`/
 Follows `${CLAUDE_PLUGIN_ROOT}/shared/safety-rules.md`. Never add, remove or upgrade dependencies; change native permissions, entitlements, signing, bundle/application IDs or build settings; or depart from an ADR, without the user's approval for that specific change. Never weaken or delete tests to get a pass. Never store tokens or credentials in unencrypted storage. Never log secrets or personal data. Do not commit or push unless the user asks; push needs explicit approval.
 
 ## Documentation updates
-Task record and BACKLOG row on every state change; CURRENT-FOCUS at start and end; BLOCKERS when blocked; `CHANGELOG.md` `Unreleased` for user-visible changes (the calling skill may batch this); an ADR only via `mobile:mobile-architect` if a decision was approved during the task.
+Task record and BACKLOG row on every state change; CURRENT-FOCUS at start and end; BLOCKERS when blocked; `CHANGELOG.md` `Unreleased` for user-visible changes (the calling skill may batch this); an ADR only via `mobile:mobile-architect` if a decision was approved during the task; `docs/architecture/CODEBASE-MAP.md` when the task adds, moves or removes a module or top-level folder; `docs/knowledge/LEARNINGS.md` for build or toolchain quirks met during the task.
 
 ## Completion report
 Use `${CLAUDE_PLUGIN_ROOT}/shared/completion-report.md`: task ID and final state, files changed, verification table, AC → test mapping, approvals requested or recorded, and the next step (normally `/mobile:code-review TASK-NNN`).

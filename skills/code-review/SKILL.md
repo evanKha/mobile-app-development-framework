@@ -33,7 +33,7 @@ State the exact diff command used in the report. Ask if the target is ambiguous.
 
 ## Workflow
 1. **Collect the diff** with the command above. Record the base and head commits (`git rev-parse --short`). Large diff (more than about 1,000 changed lines) → say so and review by area, listing what was covered.
-2. **Understand intent.** Read the spec and acceptance criteria. No spec → review against the stated intent and record "no approved spec" as a major finding for feature/bug work.
+2. **Understand intent.** Read the spec and acceptance criteria, including the "Capability changes" delta: code must implement every ADDED and MODIFIED requirement and actually remove or disable REMOVED behaviour; behaviour changes not in the delta are a major finding (the delta, and so the living spec, would be wrong). No spec → review against the stated intent and record "no approved spec" as a major finding for feature/bug work.
 3. **Read the changed code in context**, not only the hunks: callers, tests, config the change relies on.
 4. **Walk the checklist** areas in order: correctness and spec conformance, architecture and conventions, guarded changes, security, tests, accessibility, performance, maintainability, documentation.
 5. **Security trigger.** If the diff touches any MASVS-relevant path in the checklist (auth, tokens or credentials, storage of sensitive data, crypto, network/TLS config, WebView or JS bridge, deep links/URL handlers, exported components or IPC, permissions, logging of personal data, third-party SDKs), delegate those files to `mobile:security-reviewer` and merge its findings (keep its classification and MASVS group).

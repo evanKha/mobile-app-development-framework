@@ -24,4 +24,8 @@ _Status: REPORTED | REPRODUCED | ROOT_CAUSED | FIXED | VERIFIED | WONT_FIX · Se
 ## Regression test
 - Test added (location) that fails before the fix and passes after: evidence
 
+## Capability changes
+<!-- Only when the fix changes specified behaviour (or the spec was wrong). Same headings as a feature's requirements.md: ### ADDED: / ### MODIFIED: / ### REMOVED: REQ-<DOMAIN>-NNN <title>. Otherwise "None". -->
+None
+
 ## Documentation updated
