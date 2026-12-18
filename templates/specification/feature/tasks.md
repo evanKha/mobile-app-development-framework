@@ -5,6 +5,7 @@
 ### TASK-NNN: <title>
 - **Status:** BACKLOG
 - **Priority:** P2
+- **Owner:** — <!-- who works on it; required in team mode (tracking/focus/ exists) once IN_PROGRESS -->
 - **Feature:** FEAT-NNN
 - **Depends on:** none
 - **Description:**

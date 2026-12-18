@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}}
 
-Mobile app project managed with the Mobile App Development Framework (`/mobile:*` commands). Framework rules: `.claude/rules/mobile-framework.md`.
+Mobile app project managed with the Mobile App Development Framework (`/mobile:*` commands). Framework rules: `.claude/rules/mobile-framework.md`. Project rules (yours to edit): `.claude/rules/project.md`.
 
 ## Start of every session
 Read `tracking/CURRENT-FOCUS.md` first, then follow the read order in `.claude/rules/mobile-framework.md`.

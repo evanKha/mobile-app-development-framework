@@ -77,3 +77,11 @@ config_get() {
   [ -f "$file" ] || return 0
   grep -E "^${key}=" "$file" | head -n 1 | cut -d= -f2-
 }
+
+# Team handle for per-person focus files (tracking/focus/<handle>.md):
+# MOBILE_FW_USER, else git user.name, lowercased with non-alphanumerics as "-".
+fw_handle() {
+  local dir="${1:-.}" h="${MOBILE_FW_USER:-}"
+  [ -n "$h" ] || h="$(git -C "$dir" config user.name 2>/dev/null || true)"
+  printf '%s' "$h" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//'
+}

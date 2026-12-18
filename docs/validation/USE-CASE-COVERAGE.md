@@ -59,7 +59,7 @@ Lưu ý quan trọng: **mọi ✅ ở đây là "đủ trên giấy"**. Chưa c�
 | E25 | Bật tính năng qua feature flag / remote config | impact analysis có nhắc | 🟡 | Chỉ nhắc tên |
 | E26 | Review một Pull Request | `/mobile:code-review PR <n>` | ✅ | |
 | E27 | Làm tiếp việc dang dở qua nhiều phiên | `/mobile:handoff`, `/mobile:status`, resume trong feature | ✅ | |
-| E28 | Nhiều dev cùng dùng framework song song trên một repo | không có | ❌ | Không có cơ chế tránh trùng FEAT/TASK/BUG-ID hay xung đột merge ở `tracking/` |
+| E28 | Nhiều dev cùng dùng framework song song trên một repo | `shared/team-workflow.md`, `scripts/next-id.sh` (ADR-0009) | ✅ | Bổ sung 2026-12-18: chế độ nhóm, focus theo người, ID quét mọi nhánh, hướng dẫn merge. Nhánh chưa push vẫn có thể trùng ID; validator phát hiện và có quy trình đánh lại số |
 
 ### A3. Nâng cấp và hiện đại hoá
 
@@ -98,7 +98,7 @@ Lưu ý quan trọng: **mọi ✅ ở đây là "đủ trên giấy"**. Chưa c�
 | E49 | Hotfix qua OTA (EAS Update, Capacitor live update) | `/mobile:deploy ota publish/rollout/rollback` (G8), reference `ota.md` | ✅ | Đã sửa (B3). Lệnh EAS đã kiểm trên docs Expo; lệnh của dịch vụ live update cho Capacitor phải đọc docs của dịch vụ đó vào ngày release |
 | E50 | App bị App Review từ chối / Play báo vi phạm chính sách | deploy ghi blocker, chuyển sang bugfix hoặc store-prep | 🟡 | Không có quy trình trả lời Resolution Center, appeal, hay xử lý policy strike |
 
-**Tổng app đang có:** ✅ 33 · 🟡 14 · ❌ 3 → **40 / 50 = 80%** (trước khi sửa B2–B4: 30 · 15 · 5 → 75%)
+**Tổng app đang có:** ✅ 34 · 🟡 14 · ❌ 2 → **41 / 50 = 82%** (sau B2–B4: 33 · 14 · 3 → 80%; trước B2–B4: 30 · 15 · 5 → 75%)
 
 ## B. 50 tình huống cho app mới (greenfield)
 
@@ -190,7 +190,7 @@ Lưu ý quan trọng: **mọi ✅ ở đây là "đủ trên giấy"**. Chưa c�
 
 ## D. Kết luận mức sẵn sàng release
 
-**Điểm phủ tổng: 72 / 100** sau khi sửa B2–B4 (trước đó 69,5). Brownfield 80%, greenfield 64%.
+**Điểm phủ tổng: 73 / 100** sau khi sửa B2–B4 và Đ3 (sau B2–B4: 72; trước đó 69,5). Brownfield 82%, greenfield 64%.
 
 **Đánh giá: CHƯA sẵn sàng release chính thức (1.0). Đủ để chạy pilot nội bộ (0.x beta)** với điều kiện giới hạn phạm vi vào 3 stack Tier 1 (Capacitor, React Native, iOS native). Đã sửa B2–B4; còn B1 và B5.
 

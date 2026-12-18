@@ -30,6 +30,7 @@ State the exact diff command used in the report. Ask if the target is ambiguous.
 3. The spec for the change (feature `technical-design.md` + `acceptance-criteria.md`, or bug spec) and the task record; accepted ADRs and `docs/architecture/OVERVIEW.md`.
 4. Adapters of the platforms the diff touches: `${CLAUDE_PLUGIN_ROOT}/platforms/<id>/ADAPTER.md`, plus `security.md`, `testing.md` and `performance.md` where they exist for that platform.
 5. Template: `${CLAUDE_PLUGIN_ROOT}/templates/quality/CODE-REVIEW.md`.
+6. The project's `.claude/rules/project.md` sections Code and Review: each rule there is a checklist item for this review (a breach is at least a minor finding; the rule decides if it is more).
 
 ## Workflow
 1. **Collect the diff** with the command above. Record the base and head commits (`git rev-parse --short`). Large diff (more than about 1,000 changed lines) → say so and review by area, listing what was covered.

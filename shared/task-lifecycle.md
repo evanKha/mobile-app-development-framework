@@ -7,7 +7,7 @@
 |---|---|
 | BACKLOG | Captured, not refined |
 | READY | Has acceptance criteria, test requirements, and no unresolved dependency. Its spec passed gate GS (if it is a feature or bug) |
-| IN_PROGRESS | Someone (or a session) is working on it. It appears in `tracking/CURRENT-FOCUS.md` |
+| IN_PROGRESS | Someone (or a session) is working on it. It appears in `tracking/CURRENT-FOCUS.md` (team mode: the owner's `tracking/focus/<handle>.md`) and, in team mode, has an Owner |
 | REVIEW | Code complete. Awaiting code review |
 | TESTING | Review passed. Verification running |
 | DONE | **Every** acceptance criterion has evidence recorded (see [evidence-and-verification.md](evidence-and-verification.md)) |
@@ -30,7 +30,7 @@ Moving backwards is allowed (e.g. TESTING → IN_PROGRESS when a test fails). Re
 | Requirement (living spec) | `REQ-<DOMAIN>-NNN` | `REQ-AUTH-004` |
 | Release | SemVer of the app | `2.4.0` |
 
-IDs are never reused. Pick the next number by scanning existing IDs in the project.
+IDs are never reused. Get the next number with `scripts/next-id.sh --target <project> <KIND>` (for example `FEAT`, `TASK`, `REQ-AUTH`): it scans the working tree **and every local and remote-tracking branch**, so parallel branches do not pick the same number. Run `git fetch` first when teammates push work. If two merged branches still collide, renumber the one merged last ([team-workflow.md](team-workflow.md)); `validate-specs.sh` reports duplicate FEAT, TASK and BUG IDs.
 
 ## Task record
 Tasks live in `specs/features/FEAT-NNN-*/tasks.md` (feature work) or `tracking/BACKLOG.md` (everything else). Each task has:
@@ -39,6 +39,7 @@ Tasks live in `specs/features/FEAT-NNN-*/tasks.md` (feature work) or `tracking/B
 ### TASK-042: <title>
 - **Status:** READY
 - **Priority:** P1            <!-- P0 critical · P1 high · P2 normal · P3 low -->
+- **Owner:** kha              <!-- team handle; required in team mode once IN_PROGRESS -->
 - **Feature:** FEAT-007       <!-- or "none" -->
 - **Depends on:** TASK-041    <!-- or "none" -->
 - **Description:** <what and why>

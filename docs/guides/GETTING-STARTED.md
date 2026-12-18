@@ -21,6 +21,9 @@ Examples with real output: [greenfield](../../examples/greenfield/README.md), [b
 - **Files, not chat.** State lives in `tracking/`, `specs/`, `plans/` and `docs/` in your repository, so a new session continues from the files.
 - **Safety.** A hook asks before pushes, store uploads, signing material writes and dependency changes ([safety rules](../../shared/safety-rules.md)).
 - **Updates.** After upgrading the plugin, `/mobile:update` shows a dry run, backs up files and can roll back.
+- **Living specs.** `specs/capabilities/` says how the app behaves today; features and bugs change it through a delta that `scripts/spec-archive.sh` merges when the work is done. `scripts/validate-specs.sh --target .` checks project specs (add `--json` for CI).
+- **Your rules.** Put team conventions in `.claude/rules/project.md`. The framework never overwrites it; its rules can tighten, never loosen, the gates.
+- **Teams.** Create `tracking/focus/` to give each person a focus file, and take new IDs from `scripts/next-id.sh` so parallel branches do not collide ([team workflow](../../shared/team-workflow.md)).
 
 ## Reference
 - [Commands and skills](COMMANDS.md)

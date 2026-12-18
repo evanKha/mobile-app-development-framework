@@ -46,7 +46,7 @@ flowchart TB
 | `platforms/<id>/` | Platform adapters (ADR-0005) |
 | `workflows/*.md` | Lifecycle definitions: entry/exit criteria, artifacts, gates, failure handling |
 | `templates/` | Files copied into application repositories at init |
-| `scripts/` | `init.sh`, `detect-platform.sh`, `validate.sh`, `validate-docs.sh`, `update.sh`, `status.sh`, `validate-specs.sh`, `spec-archive.sh`, `hooks/guard.sh` |
+| `scripts/` | `init.sh`, `detect-platform.sh`, `validate.sh`, `validate-docs.sh`, `update.sh`, `status.sh`, `validate-specs.sh`, `spec-archive.sh`, `next-id.sh`, `hooks/guard.sh` |
 | `tests/` | Structural tests, script tests, 6 fixtures |
 | `docs/` | Framework documentation (this folder) |
 | `examples/` | Illustrative greenfield and brownfield projects (synthetic data) |

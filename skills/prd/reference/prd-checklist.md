@@ -45,6 +45,6 @@ Each row gets a user-set target or `TBD — <owner>`. Do not fill targets from m
 | Value / effort | Value and effort scores and who gave them |
 
 ## Feature ID rules
-- Next ID = highest `FEAT-NNN` found anywhere in the project + 1 (PRD, `docs/features/FEATURE-INVENTORY.md`, `specs/features/`, `tracking/BACKLOG.md`).
+- Next ID = `"${CLAUDE_PLUGIN_ROOT}/scripts/next-id.sh" --target . FEAT` (highest `FEAT-NNN` in the working tree and on every branch, + 1). For several features, take one and count up from it.
 - Never reuse or renumber. Dropped features stay listed with status "dropped" and the reason.
 - Brownfield inventory IDs are kept as they are.

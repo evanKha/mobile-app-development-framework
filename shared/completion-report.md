@@ -30,3 +30,4 @@ Rules:
 - Results follow [evidence-and-verification.md](evidence-and-verification.md). `NOT RUN` is acceptable. A guessed `PASSED` is not.
 - `COMPLETED` only when every validation criterion of the skill is met.
 - If a gate is pending, the outcome is `NEEDS APPROVAL` and the report ends with the exact question.
+- If a rule in the project's `.claude/rules/project.md` changed what was done (an extra check, a stricter limit), name it under "Done" or "Verification". If one was ignored because it would weaken a gate, safety rule or evidence requirement, say so under "Open items".

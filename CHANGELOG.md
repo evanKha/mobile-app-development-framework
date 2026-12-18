@@ -31,6 +31,10 @@ All notable changes to this framework are documented here. The format follows [K
 - `scripts/validate-specs.sh` (`--strict`, `--json`, optional IDs) checks capability specs, deltas, acceptance criteria, task states and evidence, duplicate IDs and parallel changes to one requirement. `/mobile:feature` and `/mobile:bugfix` run it before gate GS; `/mobile:status full` runs it.
 - `scripts/spec-archive.sh` (dry run by default, `--apply`) merges a finished feature or verified bug delta into the capability specs, records removals and a change log, and marks the change Archived. Used at feature step 9 and by bugfix.
 - `tests/scripts/test-specs.sh` (42 assertions).
+- Team mode (ADR-0009): when `tracking/focus/` exists each person keeps `tracking/focus/<handle>.md`; the SessionStart hook and `status.sh` show your focus file and teammates' tasks; tasks have an Owner (required for active tasks in team mode). `shared/team-workflow.md` covers ownership, renumbering and merge conflicts in `tracking/` and `specs/capabilities/`.
+- `scripts/next-id.sh` gives the next FEAT, TASK, BUG, BLK, INC, L, M, ADR or REQ-<DOMAIN> ID by scanning the working tree and every local and remote-tracking branch; feature, bugfix and prd use it. `validate-specs.sh` also reports duplicate BUG files.
+- Project-owned rules: `.claude/rules/project.md` (Context, then rules for Specs, Tasks, Code, Tests, Review, Release, Documentation), created once by init and never updated. Project rules may tighten but never weaken gates, safety rules or the evidence requirement; code review checks the Code and Review rules; completion reports name rules that applied.
+- `tests/scripts/test-team.sh` (36 assertions).
 - `.gitignore`, and `validate.sh` checks that it exists and that no OS or build artefacts are tracked.
 ### Changed
 - `detect-platform.sh` never suggests greenfield when it recognises any stack (supported or not), a workspace root, or `.cs`, `.xaml`, `.mm` or `.svelte` sources.

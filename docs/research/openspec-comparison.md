@@ -83,14 +83,14 @@ Nguyên tắc: **học khái niệm, không phụ thuộc OpenSpec**. Đưa Open
 - Script mới `validate-specs.sh` chạy trên project: mỗi FEAT có đủ 4 file; AC có Given/When/Then và loại test; task có trạng thái hợp lệ và có trong BACKLOG; ID không trùng; delta MODIFIED / REMOVED trỏ tới requirement có thật; FEAT đã DONE thì có bằng chứng.
 - Có `--strict` và `--json`. Chạy trước khi hỏi cổng GS, trong `/mobile:status full` và được phép gắn vào CI của project.
 
-**Đ3. Làm việc song song và theo nhóm (gap 5)**
+**Đ3. Làm việc song song và theo nhóm (gap 5)** — ĐÃ LÀM 2026-12-18 (ADR-0009: giữ `FEAT-NNN`, cấp số bằng `scripts/next-id.sh` quét mọi nhánh; `shared/team-workflow.md`)
 - Cấp ID không trùng giữa các nhánh: dùng slug cho thư mục (`FEAT-<slug>` khi đang nháp) và gán số khi GS; hoặc thêm hậu tố người/nhánh. Cần chọn một cách bằng ADR.
 - Mỗi FEAT có trường "Owner". CURRENT-FOCUS tách theo người (`tracking/focus/<người>.md`) và có file tổng hợp.
 - Hướng dẫn xử lý xung đột merge trong `tracking/` và capability spec.
 
 ### Ưu tiên 2: nên làm sớm sau 1.0
 
-**Đ4. Cấu hình project (gap 6)**: một file project-owned (ví dụ `.mobile-framework/project-rules.md` hoặc YAML) với `context` chung và `rules` theo artifact (spec, task, test, release). Mọi skill đọc nó sau rule của framework; `/mobile:update` không bao giờ đụng vào.
+**Đ4. Cấu hình project (gap 6)** — ĐÃ LÀM 2026-12-18 (`.claude/rules/project.md`, ADR-0009): một file project-owned (ví dụ `.mobile-framework/project-rules.md` hoặc YAML) với `context` chung và `rules` theo artifact (spec, task, test, release). Mọi skill đọc nó sau rule của framework; `/mobile:update` không bao giờ đụng vào.
 
 **Đ5. Profile và luồng nhẹ (gap 7, 8)**
 - Luồng "quick change" cho thay đổi nhỏ: một file spec gọn (delta + AC), vẫn có GS nhưng bỏ technical-design nếu người dùng chọn; cổng release G4–G8 **không** đổi.
@@ -114,8 +114,8 @@ Nguyên tắc: **học khái niệm, không phụ thuộc OpenSpec**. Đưa Open
 | Bước | Nội dung | Ghi chú |
 |---|---|---|
 | 1 | Đ1 + Đ2 | XONG 2026-12-18: template spec, 2 script, bước 9 của feature/bugfix; `test-specs.sh` 42 assertion |
-| 2 | Đ3 | Cần ADR chọn cách cấp ID trước |
-| 3 | Đ4 + Đ6 | Nhỏ, mở đường cho CI và tuỳ biến |
+| 2 | Đ3 | XONG 2026-12-18: ADR-0009 chọn quét mọi nhánh thay vì đổi định dạng ID |
+| 3 | Đ4 + Đ6 | Đ4 XONG 2026-12-18 (dạng Markdown; YAML khi có script cần đọc). Còn Đ6 |
 | 4 | Đ5 | Cần thiết kế để không làm yếu cổng release |
 | 5 | Đ7–Đ10 | Theo nhu cầu thực tế sau pilot |
 

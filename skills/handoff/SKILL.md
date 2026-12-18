@@ -25,7 +25,7 @@ Persist session continuity in git-tracked files. A new session must be able to r
 ## Workflow
 1. Collect facts from this session: work completed (by task ID), files modified (from git, not memory), commands run with results (from actual outputs in this session), decisions made (with ADR or decision-log references), blockers raised or cleared, open issues.
 2. Write `tracking/sessions/YYYY-MM-DD-<topic>.md` (UTC date; add `-2`, `-3` if the name exists) from the template.
-3. Update `tracking/CURRENT-FOCUS.md` so it answers all six questions in `documentation-duties.md`, with absolute dates.
+3. Update `tracking/CURRENT-FOCUS.md` (team mode, when `tracking/focus/` exists: your own `tracking/focus/<handle>.md`, as printed at session start; touch the shared CURRENT-FOCUS only for team-level next actions — `shared/team-workflow.md`) so it answers all six questions in `documentation-duties.md`, with absolute dates.
 4. Make sure task states in records and in `tracking/BACKLOG.md` match reality. A task is not moved to `DONE` here unless its evidence already exists.
 5. Update `tracking/PROJECT-STATUS.md` "Last updated" (and health if it changed).
 6. Show the user the handoff summary and the files written. Do not commit unless the user asks.

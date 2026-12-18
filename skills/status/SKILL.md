@@ -25,7 +25,7 @@ Give an accurate, file-based status of the project without relying on conversati
 1. Run the status script and read its output.
 2. `brief`: summarise phase, health, current task and state, feature step, next actions, task counts, milestone progress (tasks DONE / total per milestone, from the script), open blockers, knowledge gaps, latest session, framework version note.
 3. `full`: also check consistency and list every problem found:
-   - The task in CURRENT-FOCUS exists in BACKLOG (or a feature `tasks.md`) with the same state.
+   - The task in CURRENT-FOCUS exists in BACKLOG (or a feature `tasks.md`) with the same state. Team mode (`tracking/focus/` exists): the same for every `tracking/focus/<handle>.md`; two people on the same task, or an IN_PROGRESS task whose Owner has no focus file, is a finding.
    - Every `BLOCKED` task has an `OPEN` blocker row, and every `OPEN` blocker references an existing task.
    - Every `DONE` task has completion evidence.
    - `PROJECT-STATUS` "Last updated" is not older than the newest session file.

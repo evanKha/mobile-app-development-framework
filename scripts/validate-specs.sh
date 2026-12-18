@@ -23,6 +23,7 @@ while [ $# -gt 0 ]; do
 done
 TARGET="$(abs_dir "$TARGET")"
 SP="$TARGET/specs"
+TEAM=0; [ -d "$TARGET/tracking/focus" ] && TEAM=1
 
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/mobile-specs.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
@@ -154,14 +155,18 @@ EOF
   fi
   if [ -f "$d/tasks.md" ]; then
     trecs="$(awk "$SPECS_AWK_STRIP"'
-      function flush() { if (id != "") printf "%s\t%s\t%s\n", id, st, ev; id = "" }
-      /^###[[:space:]]+TASK-[0-9]+/ { flush(); match($0, /TASK-[0-9]+/); id = substr($0, RSTART, RLENGTH); st = ""; ev = 0; next }
+      function flush() { if (id != "") printf "%s\t%s\t%s\t%s\n", id, st, ev, ow; id = "" }
+      /^###[[:space:]]+TASK-[0-9]+/ { flush(); match($0, /TASK-[0-9]+/); id = substr($0, RSTART, RLENGTH); st = ""; ev = 0; ow = 0; next }
+      id != "" && /^- \*\*Owner:\*\*[[:space:]]*[^[:space:]]/ && $0 !~ /Owner:\*\*[[:space:]]*(—|-|none)[[:space:]]*$/ { ow = 1 }
       id != "" && /^- \*\*Status:\*\*/ { v = $0; sub(/^- \*\*Status:\*\*[[:space:]]*/, "", v); split(v, a, /[[:space:]]+/); st = a[1] }
       id != "" && /^- \*\*Completion evidence:\*\*[[:space:]]*[^[:space:]]/ { ev = 1 }
       END { flush() }' "$d/tasks.md")"
     [ -n "$trecs" ] || issue WARNING "$fid" "$d/tasks.md" "no tasks (### TASK-NNN)"
-    while IFS="$(printf '\t')" read -r tid st ev; do
+    while IFS="$(printf '\t')" read -r tid st ev ow; do
       [ -n "$tid" ] || continue
+      if [ "$TEAM" -eq 1 ] && [ "$ow" != 1 ]; then
+        case "$st" in IN_PROGRESS|REVIEW|TESTING) issue WARNING "$fid" "$d/tasks.md" "$tid is $st without an Owner (team mode)" ;; esac
+      fi
       case "$st" in
         BACKLOG|READY|IN_PROGRESS|REVIEW|TESTING|BLOCKED|CANCELLED) ;;
         DONE) [ "$ev" = 1 ] || issue WARNING "$fid" "$d/tasks.md" "$tid is DONE without completion evidence" ;;
@@ -176,7 +181,7 @@ done
 # Duplicate FEAT numbers and task IDs across folders.
 if [ -z "$IDS" ]; then
   awk -F'\t' '{c[$1]++; n[$1]=n[$1] " " $2} END{for(k in c) if(c[k]>1) print k "\t" n[k]}' "$FEATS" | while IFS="$(printf '\t')" read -r k names; do
-    issue ERROR "$k" "specs/features" "ID used by more than one folder:$names"
+    issue ERROR "$k" "specs/features" "ID used by more than one folder:$names (renumber one: shared/team-workflow.md)"
   done || true
 fi
 awk -F'\t' '{c[$1]++; n[$1]=n[$1] " " $2} END{for(k in c) if(c[k]>1) print k "\t" n[k]}' "$TASKS" | while IFS="$(printf '\t')" read -r k owners; do
@@ -193,6 +198,13 @@ for f in "$SP"/bugs/BUG-*.md; do
   archived=0; specs_is_archived "$f" && archived=1
   check_delta "$bid" "$f" "$archived"
 done
+
+# Duplicate BUG numbers (e.g. two branches picked the same number; see ADR-0009).
+if [ -d "$SP/bugs" ]; then
+  for f in "$SP"/bugs/BUG-*.md; do [ -f "$f" ] && basename "$f"; done | awk '{ match($0, /^BUG-[0-9]+/); id = substr($0, 1, RLENGTH); c[id]++; n[id] = n[id] " " $0 } END { for (k in c) if (c[k] > 1) print k "\t" n[k] }' | while IFS="$(printf '\t')" read -r k names; do
+    wanted "$k" && issue ERROR "$k" "specs/bugs" "ID used by more than one file:$names (renumber one: shared/team-workflow.md)"; true
+  done || true
+fi
 
 # ---------- Two open changes touching the same requirement ----------
 awk -F'\t' '$4==0 && !seen[$3 SUBSEP $1]++ {c[$3]++; o[$3]=o[$3] " " $1} END{for(k in c) if(c[k]>1) print k "\t" o[k]}' "$DELTAS" | while IFS="$(printf '\t')" read -r rid owners; do

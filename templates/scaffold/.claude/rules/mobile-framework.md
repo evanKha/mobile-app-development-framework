@@ -5,8 +5,11 @@
 ## Source of truth
 Git-tracked documentation in this repository is authoritative: `docs/`, `specs/`, `plans/`, `tracking/`. Conversation history and auto memory are supplementary. Persist every important decision, spec, status change, blocker and handoff in these files.
 
+## Project rules
+`.claude/rules/project.md` belongs to this project: context and rules per area (specs, tasks, code, tests, review, release, documentation). Apply the matching section on top of these rules. A project rule may add or tighten a requirement; it never removes an approval gate, a safety rule or the evidence requirement. If one tries to, follow these rules and say so.
+
 ## Session read order
-1. `tracking/CURRENT-FOCUS.md`
+1. `tracking/CURRENT-FOCUS.md`, or in team mode (folder `tracking/focus/` exists) your own `tracking/focus/<handle>.md` as printed at session start
 2. `tracking/PROJECT-STATUS.md`
 3. `tracking/BLOCKERS.md`
 4. `docs/architecture/OVERVIEW.md`, `docs/architecture/TECHNICAL-STACK.md`, and `docs/architecture/CODEBASE-MAP.md` when touching code
@@ -17,7 +20,8 @@ Git-tracked documentation in this repository is authoritative: `docs/`, `specs/`
 ## Working rules
 - Work only on tasks that are `READY` or `IN_PROGRESS`. Feature and bug work needs an approved spec first.
 - Task states: `BACKLOG → READY → IN_PROGRESS → REVIEW → TESTING → DONE`, plus `BLOCKED`, `CANCELLED`. `DONE` requires evidence for every acceptance criterion.
-- Before ending significant work, update `tracking/CURRENT-FOCUS.md` and add a session file (`/mobile:handoff`).
+- Before ending significant work, update `tracking/CURRENT-FOCUS.md` (team mode: your focus file) and add a session file (`/mobile:handoff`).
+- Take new IDs (FEAT, TASK, BUG, REQ-…) from `scripts/next-id.sh` in the framework when it is available; it checks every branch. Team mode: set Owner on tasks you start; see the framework's team workflow for merge conflicts in `tracking/` and `specs/capabilities/`.
 - Record significant technical decisions as ADRs in `docs/decisions/`.
 - `specs/capabilities/` describes how the app behaves today. Change it only through a feature or bug "Capability changes" delta, merged when the work is done (`/mobile:feature` step 9, `/mobile:bugfix`).
 - Keep project knowledge current: build, test and lint commands in `CLAUDE.md` "Project facts"; modules in `docs/architecture/CODEBASE-MAP.md`; shipped features in `docs/features/FEATURE-INVENTORY.md`; hard-won facts in `docs/knowledge/LEARNINGS.md`.

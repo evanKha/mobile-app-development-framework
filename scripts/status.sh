@@ -39,11 +39,26 @@ printf 'App version:    %s\n' "$(field "$TR/PROJECT-STATUS.md" 'App version')"
 printf 'Milestone:      %s\n' "$(field "$TR/PROJECT-STATUS.md" 'Active milestone')"
 printf 'Status updated: %s\n' "$(field "$TR/PROJECT-STATUS.md" 'Last updated')"
 echo
-printf 'Current task:   %s\n' "$(field "$TR/CURRENT-FOCUS.md" 'Current task')"
-printf 'Task state:     %s\n' "$(field "$TR/CURRENT-FOCUS.md" State)"
-if [ -f "$TR/CURRENT-FOCUS.md" ]; then
+FOCUS="$TR/CURRENT-FOCUS.md"
+if [ -d "$TR/focus" ]; then
+  me="$(fw_handle "$TARGET")"
+  [ -n "$me" ] && [ -f "$TR/focus/$me.md" ] && FOCUS="$TR/focus/$me.md"
+  echo 'Team focus:'
+  nf=0
+  for f in "$TR"/focus/*.md; do
+    [ -f "$f" ] || continue
+    case "$(basename "$f")" in README.md|_*) continue ;; esac
+    nf=$((nf + 1))
+    printf '  %-14s %s — %s\n' "$(basename "$f" .md)" "$(field "$f" 'Current task')" "$(field "$f" State)"
+  done
+  [ "$nf" -gt 0 ] || echo '  (no tracking/focus/<handle>.md files yet)'
+  printf 'Your focus file: %s\n' "${FOCUS#"$TARGET"/}"
+fi
+printf 'Current task:   %s\n' "$(field "$FOCUS" 'Current task')"
+printf 'Task state:     %s\n' "$(field "$FOCUS" State)"
+if [ -f "$FOCUS" ]; then
   echo 'Next actions:'
-  awk '/^## Next actions/{f=1;next} /^## /{f=0} f && /^[0-9]+\./{print "  " $0}' "$TR/CURRENT-FOCUS.md"
+  awk '/^## Next actions/{f=1;next} /^## /{f=0} f && /^[0-9]+\./{print "  " $0}' "$FOCUS"
 fi
 echo
 
