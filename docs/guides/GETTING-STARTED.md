@@ -27,6 +27,7 @@ Examples with real output: [greenfield](../../examples/greenfield/README.md), [b
 
 ## Reference
 - [Commands and skills](COMMANDS.md)
+- [Customising: quick changes, project rules, profiles, presets](CUSTOMISING.md)
 - [Workflows](../../workflows/README.md)
 - [Platform adapters](../../platforms/README.md)
 - [Architecture](../architecture/FRAMEWORK-ARCHITECTURE.md)

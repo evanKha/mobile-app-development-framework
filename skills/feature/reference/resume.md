@@ -12,6 +12,8 @@ The files decide where work continues, not memory of an earlier conversation. Re
 Not found → say so and list the active features from `tracking/PROJECT-STATUS.md`. Never create a second folder for an ID that exists.
 
 ## Determine the step (first match wins)
+Quick change (`Size: quick` on the `_Status:` line): read "Impact analysis" as the Eligibility table, "Specification" as the change, delta and AC sections of `requirements.md`, and skip the PLAN file in step 5.
+
 | Files show | Resume at |
 |---|---|
 | No `requirements.md`, or its problem statement/scope is empty | 1 Requirement |
@@ -24,7 +26,7 @@ Not found → say so and list the active features from `tracking/PROJECT-STATUS.
 | Any task `TESTING` | 8, that task |
 | Any task `READY` with dependencies `DONE` | 6, next such task |
 | All tasks `BLOCKED` | Report blockers from `tracking/BLOCKERS.md`; stop with `BLOCKED` |
-| All tasks `DONE`/`CANCELLED`, but CHANGELOG/inventory/status not updated | 9 Documentation |
+| All tasks `DONE`/`CANCELLED`, but the spec is not `Archived (<date>)` or CHANGELOG/inventory/status not updated | 9 Documentation |
 | Everything done | Report the feature complete; offer `/mobile:handoff` |
 
 ## Consistency checks before continuing

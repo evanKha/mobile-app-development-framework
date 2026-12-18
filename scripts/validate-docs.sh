@@ -60,14 +60,15 @@ report "framework paths cited in backticks exist"
 # ---------- 3. Template placeholders ----------
 problems=""
 KNOWN='PROJECT_NAME DATE MODE PLATFORMS FRAMEWORK_VERSION'
-for ph in $(grep -rhoE '\{\{[^}]*\}\}' templates 2>/dev/null | sort -u || true); do
+# Framework templates and example presets' templates (examples/*/templates) are rendered by init.sh.
+for ph in $( { grep -rhoE '\{\{[^}]*\}\}' templates 2>/dev/null; for t in examples/*/templates; do [ -d "$t" ] && grep -rhoE '\{\{[^}]*\}\}' "$t" 2>/dev/null; done; true; } | sort -u || true); do
   name="${ph#\{\{}"; name="${name%\}\}}"
   case " $KNOWN " in *" $name "*) ;; *) problems="$problems  unknown placeholder $ph in templates/
 " ;; esac
 done
 # Outside templates and docs, no raw placeholder should leak into framework prose.
 while IFS= read -r f; do
-  case "$f" in ./templates/*|./docs/*|./IMPLEMENTATION-STATUS.md|./CHANGELOG.md) continue ;; esac
+  case "$f" in ./templates/*|./examples/*/templates/*|./docs/*|./IMPLEMENTATION-STATUS.md|./CHANGELOG.md) continue ;; esac
   grep -qE '\{\{[A-Z_]+\}\}' "$f" && problems="$problems  raw placeholder in $f
 "
 done <<EOF

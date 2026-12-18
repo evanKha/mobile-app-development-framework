@@ -1,7 +1,7 @@
 ---
 name: status
 description: Report the current state of a mobile app project from its tracking files (phase, health, current focus, task counts, blockers, releases, framework version) and recommend the next step. Use when the user asks where the project stands or what to do next.
-argument-hint: "[brief | full]"
+argument-hint: "[brief | full | dashboard | json]"
 ---
 
 # /mobile:status
@@ -14,10 +14,10 @@ Give an accurate, file-based status of the project without relying on conversati
 - Do not use: to change status (state changes happen in the skill doing the work); to write a handoff (use `/mobile:handoff`).
 
 ## Inputs
-- `$ARGUMENTS`: `brief` (default) or `full` (adds consistency checks and milestone/release detail).
+- `$ARGUMENTS`: `brief` (default), `full` (adds consistency checks and milestone/release detail), `dashboard` (show the one-screen output of `status.sh --dashboard` as is, in a code block, plus one recommended next action) or `json` (print `status.sh --json` for a tool or CI; no prose).
 
 ## Context to load
-1. Run `"${CLAUDE_PLUGIN_ROOT}/scripts/status.sh" --target "<project root>"`. If it exits 2, the project is not initialised: suggest `/mobile:project-init` and stop.
+1. Run `"${CLAUDE_PLUGIN_ROOT}/scripts/status.sh" --target "<project root>"` (add `--dashboard` or `--json` for those modes; the JSON fields are listed in the script header and in `docs/guides/COMMANDS.md`). If it exits 2, the project is not initialised: suggest `/mobile:project-init` and stop.
 2. For `full`: `tracking/PROJECT-STATUS.md`, `CURRENT-FOCUS.md`, `BACKLOG.md`, `MILESTONES.md`, `BLOCKERS.md`, `RELEASE-STATUS.md`, newest `tracking/sessions/*`.
 3. `${CLAUDE_PLUGIN_ROOT}/shared/task-lifecycle.md` for valid states.
 

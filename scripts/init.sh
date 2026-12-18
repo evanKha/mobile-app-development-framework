@@ -2,7 +2,8 @@
 # Initialise the framework's project knowledge structure in an application repository.
 #
 # Usage:
-#   init.sh --target DIR --mode greenfield|brownfield [--name NAME] [--platforms "a b"] [--apply]
+#   init.sh --target DIR --mode greenfield|brownfield [--name NAME] [--platforms "a b"] [--preset DIR] [--apply]
+#   --preset DIR: company preset whose templates/ override the framework's (ADR-0010).
 #
 # Default is a DRY RUN: it prints the plan and writes nothing.
 # With --apply it is CREATE-ONLY: an existing file is never overwritten.
@@ -14,16 +15,17 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 . "$SCRIPT_DIR/lib/common.sh"
 
-TARGET=""; MODE=""; NAME=""; PLATFORMS=""; APPLY=0
+TARGET=""; MODE=""; NAME=""; PLATFORMS=""; APPLY=0; PRESET=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --target) TARGET="${2:-}"; shift 2 ;;
     --mode) MODE="${2:-}"; shift 2 ;;
     --name) NAME="${2:-}"; shift 2 ;;
     --platforms) PLATFORMS="${2:-}"; shift 2 ;;
+    --preset) PRESET="${2:-}"; shift 2 ;;
     --apply) APPLY=1; shift ;;
     --dry-run) APPLY=0; shift ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
     *) die "unknown argument: $1" ;;
   esac
 done
@@ -33,6 +35,13 @@ case "$MODE" in greenfield|brownfield) ;; *) die "--mode must be greenfield or b
 TARGET="$(abs_dir "$TARGET")"
 [ "$TARGET" != "$FRAMEWORK_ROOT" ] || die "refusing to initialise the framework repository itself"
 [ -w "$TARGET" ] || die "target is not writable: $TARGET"
+if [ -n "$PRESET" ]; then
+  [ -d "$PRESET/templates" ] || die "preset not found or has no templates/: $PRESET"
+  MOBILE_FW_PRESET="$(cd "$PRESET" && pwd)"; export MOBILE_FW_PRESET
+fi
+preset_load "$TARGET/.mobile-framework/config"
+# Stored relative to the project when the preset lives inside it (portable for the team).
+PRESET_REC="${PRESET_DIR#"$TARGET"/}"
 
 if [ -z "$PLATFORMS" ]; then
   PLATFORMS="$("$SCRIPT_DIR/detect-platform.sh" --target "$TARGET" | sed -n 's/^platforms: //p')"
@@ -70,14 +79,14 @@ write_file() { # src_rendered dest
   cp "$1" "$2"
 }
 
-printf '%sTarget: %s\n%sMode: %s · Platforms: %s · Framework: %s\n\n' "$prefix" "$TARGET" "$prefix" "$MODE" "$PLATFORMS" "$FRAMEWORK_VERSION"
+printf '%sTarget: %s\n%sMode: %s · Platforms: %s · Framework: %s%s\n\n' "$prefix" "$TARGET" "$prefix" "$MODE" "$PLATFORMS" "$FRAMEWORK_VERSION" "${PRESET_DIR:+ · Preset: $PRESET_DIR}"
 
 while IFS= read -r rel; do
   [ -n "$rel" ] || continue
   src="$(template_source "$MODE" "$rel")"
   policy="$(file_policy "$rel")"
   rendered="$TMP/rendered"
-  render_template "$FRAMEWORK_ROOT/$src" > "$rendered"
+  render_template "$(template_abs "$src")" > "$rendered"
   dest="$TARGET/$rel"
 
   if [ "$rel" = "CLAUDE.md" ]; then
@@ -129,14 +138,22 @@ if [ "$APPLY" -eq 1 ]; then
       printf 'platforms=%s\n' "$PLATFORMS"
       printf 'framework_version=%s\n' "$FRAMEWORK_VERSION"
       printf 'initialized=%s\n' "$P_DATE"
+      [ -z "$PRESET_REC" ] || printf 'preset=%s\n' "$PRESET_REC"
     } > "$CONFIG"
     say CREATE ".mobile-framework/config"
   else
     say SKIP ".mobile-framework/config (exists; re-run creates missing files only)"
+    if [ -n "$PRESET_REC" ] && [ -z "$(config_get "$CONFIG" preset)" ]; then
+      printf 'preset=%s\n' "$PRESET_REC" >> "$CONFIG"; say UPDATE ".mobile-framework/config (preset=$PRESET_REC)"
+    fi
   fi
   [ -f "$META_DIR/.gitignore" ] || printf 'backups/\n' > "$META_DIR/.gitignore"
 fi
 
+if [ -n "$PRESET_DIR" ] && [ -f "$PRESET_DIR/preset.conf" ]; then
+  pname="$(config_get "$PRESET_DIR/preset.conf" name)"; pprof="$(config_get "$PRESET_DIR/preset.conf" profile)"
+  printf '%sPreset: %s%s\n' "$prefix" "${pname:-$(basename "$PRESET_DIR")}" "${pprof:+ · suggests profile $pprof (scripts/profile.sh --set $pprof, after approval)}"
+fi
 printf '\n%sSummary: %d create, %d skip, %d keep, %d propose\n' "$prefix" "$n_create" "$n_skip" "$n_keep" "$n_propose"
 if [ "$APPLY" -eq 0 ]; then
   printf 'No files were written. Re-run with --apply after approval (gate GI).\n'

@@ -92,12 +92,12 @@ Nguyên tắc: **học khái niệm, không phụ thuộc OpenSpec**. Đưa Open
 
 **Đ4. Cấu hình project (gap 6)** — ĐÃ LÀM 2026-12-18 (`.claude/rules/project.md`, ADR-0009): một file project-owned (ví dụ `.mobile-framework/project-rules.md` hoặc YAML) với `context` chung và `rules` theo artifact (spec, task, test, release). Mọi skill đọc nó sau rule của framework; `/mobile:update` không bao giờ đụng vào.
 
-**Đ5. Profile và luồng nhẹ (gap 7, 8)**
+**Đ5. Profile và luồng nhẹ (gap 7, 8)** — ĐÃ LÀM 2026-12-18 (ADR-0010: `/mobile:feature quick`, `scripts/profile.sh`, `init.sh --preset`)
 - Luồng "quick change" cho thay đổi nhỏ: một file spec gọn (delta + AC), vẫn có GS nhưng bỏ technical-design nếu người dùng chọn; cổng release G4–G8 **không** đổi.
 - Profile cài đặt: chỉ bật nhóm skill cần dùng (ví dụ team không tự phát hành store).
 - Preset của công ty: template và rule dùng chung nhiều app.
 
-**Đ6. Output máy đọc được (gap 9)**: `status.sh --json` (task, milestone, knowledge gap), `validate-specs.sh --json`, và chế độ dashboard một màn hình.
+**Đ6. Output máy đọc được (gap 9)** — ĐÃ LÀM 2026-12-18 (`status.sh --json`, `--dashboard`): `status.sh --json` (task, milestone, knowledge gap), `validate-specs.sh --json`, và chế độ dashboard một màn hình.
 
 ### Ưu tiên 3: theo nhu cầu
 
@@ -115,8 +115,8 @@ Nguyên tắc: **học khái niệm, không phụ thuộc OpenSpec**. Đưa Open
 |---|---|---|
 | 1 | Đ1 + Đ2 | XONG 2026-12-18: template spec, 2 script, bước 9 của feature/bugfix; `test-specs.sh` 42 assertion |
 | 2 | Đ3 | XONG 2026-12-18: ADR-0009 chọn quét mọi nhánh thay vì đổi định dạng ID |
-| 3 | Đ4 + Đ6 | Đ4 XONG 2026-12-18 (dạng Markdown; YAML khi có script cần đọc). Còn Đ6 |
-| 4 | Đ5 | Cần thiết kế để không làm yếu cổng release |
+| 3 | Đ4 + Đ6 | XONG 2026-12-18 (Đ4 dạng Markdown; Đ6 JSON + dashboard) |
+| 4 | Đ5 | XONG 2026-12-18: bảng điều kiện được kiểm tra bằng script; cổng release không đổi |
 | 5 | Đ7–Đ10 | Theo nhu cầu thực tế sau pilot |
 
 ## Nguồn

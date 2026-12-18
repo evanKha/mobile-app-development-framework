@@ -7,7 +7,7 @@ All 27 skills are invoked as `/mobile:<name>`. Arguments in `[ ]` are optional. 
 |---|---|
 | `/mobile:project-init [greenfield\|brownfield] [name]` | Initialise the framework in an app repository (dry run, then approval) |
 | `/mobile:audit [full\|stack\|dependencies\|security\|features\|validation]` | Read-only baseline audit of an existing app |
-| `/mobile:status [brief\|full]` | Project state from the tracking files |
+| `/mobile:status [brief\|full\|dashboard\|json]` | Project state from the tracking files; one-screen dashboard; JSON for tools |
 | `/mobile:handoff [topic]` | Write a session handoff |
 | `/mobile:update [--apply\|--rollback <stamp>\|--list-backups]` | Update framework-managed files after a plugin upgrade |
 
@@ -25,7 +25,7 @@ All 27 skills are invoked as `/mobile:<name>`. Arguments in `[ ]` are optional. 
 ## Build and verify
 | Command | Purpose |
 |---|---|
-| `/mobile:feature <requirement>` | Requirement to specified, tested code (gate GS) |
+| `/mobile:feature [quick] <requirement>` | Requirement to specified, tested code (gate GS); `quick` uses the one-file spec for small, low-risk changes |
 | `/mobile:bugfix <description\|BUG-NNN>` | Reproduce, root-cause, fix with a regression test (gate GS) |
 | `/mobile:implementation TASK-NNN` | Implement one READY task |
 | `/mobile:code-review [TASK-NNN\|branch\|PR <n>\|diff]` | Review a change |
@@ -44,6 +44,18 @@ All 27 skills are invoked as `/mobile:<name>`. Arguments in `[ ]` are optional. 
 | `/mobile:deploy status\|upload\|beta\|submit\|release\|rollout\|pause\|halt\|resume\|ota\|checkin` | Orchestrate submission, rollout and OTA updates (gates G7, G8). One approval per action |
 | `/mobile:monitor [release <version>\|crashes\|vitals\|reviews\|incident]` | Read-only post-release monitoring |
 | `/mobile:maintain [check\|dependencies\|platform-policy\|expiry\|debt]` | Recurring read-only maintenance review |
+
+## Scripts
+The skills run these from the plugin's `scripts/` folder; you can run them yourself or in CI. Scripts that write are dry runs unless `--apply` is given.
+
+| Script | Purpose |
+|---|---|
+| `status.sh --target . [--json\|--dashboard]` | Status report. JSON keys: `project`, `framework` (versions, `profile`, `preset`), `focus`, `team`, `tasks` (`by_state`, `not_in_backlog`, `state_mismatch`), `milestones` (`tasks_done`, `tasks_total`, `percent`), `open_blockers`, `latest_session`, `learnings`, `knowledge_gaps`, `specs` (validate-specs summary). Exit 2 (and `"initialised":false`) when the project is not initialised |
+| `validate-specs.sh --target . [--strict] [--json] [IDs]` | Check living specs, feature and bug specs, deltas, tasks. Exit 1 when invalid |
+| `spec-archive.sh --target . FEAT-NNN\|BUG-NNN [--apply]` | Merge a finished change's delta into `specs/capabilities/` |
+| `next-id.sh --target . KIND` | Next free ID across the working tree and every branch |
+| `profile.sh --target . [--list\|--set NAME[,NAME]] [--apply]` | Turn skill groups off with deny rules in `.claude/settings.json` (`full`, `no-store`, `no-discovery`, `no-backend`, `lean`) |
+| `init.sh --target . --mode M [--preset DIR] [--apply]` | Scaffold the project; `--preset` applies a company preset |
 
 ## Workflows
 Order and gates for common journeys: [workflows/README.md](../../workflows/README.md).

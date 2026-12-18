@@ -41,25 +41,51 @@ render_template() {
       "$1"
 }
 
-# List template-relative paths for a mode: scaffold files plus mode overlay files (deduplicated).
-template_paths() {
-  local mode="$1"
-  {
-    (cd "$FRAMEWORK_ROOT/templates/scaffold" && find . -type f | sed 's|^\./||')
-    if [ -d "$FRAMEWORK_ROOT/templates/$mode" ]; then
-      (cd "$FRAMEWORK_ROOT/templates/$mode" && find . -type f | sed 's|^\./||')
-    fi
-  } | LC_ALL=C sort -u
+# Company preset (ADR-0010): a folder whose templates/ mirrors the framework's templates/.
+# Its files win over the framework's. Set by init --preset (config "preset=") or MOBILE_FW_PRESET.
+PRESET_DIR="${PRESET_DIR:-}"
+preset_load() { # config-file
+  local p="${MOBILE_FW_PRESET:-}"
+  [ -n "$p" ] || p="$(config_get "${1:-/nonexistent}" preset)"
+  [ -n "$p" ] || { PRESET_DIR=""; return 0; }
+  # A relative path in the config is relative to the project root.
+  case "$p" in /*) ;; *) p="$(dirname "$(dirname "${1:-.}")")/$p" ;; esac
+  [ -d "$p/templates" ] || die "preset not found or has no templates/: $p (set MOBILE_FW_PRESET to its path on this machine)"
+  PRESET_DIR="$(cd "$p" && pwd)"
 }
 
-# Source template for a relative path in a mode (overlay wins).
+# List template-relative paths for a mode: scaffold files plus mode overlay files (deduplicated),
+# from the framework and the preset.
+template_paths() {
+  local mode="$1" root
+  for root in "$FRAMEWORK_ROOT" ${PRESET_DIR:+"$PRESET_DIR"}; do
+    [ -d "$root/templates/scaffold" ] && (cd "$root/templates/scaffold" && find . -type f | sed 's|^\./||')
+    [ -d "$root/templates/$mode" ] && (cd "$root/templates/$mode" && find . -type f | sed 's|^\./||')
+    true
+  done | LC_ALL=C sort -u
+}
+
+# Source template for a relative path in a mode. Order: preset mode overlay, preset scaffold,
+# framework mode overlay, framework scaffold. Preset sources are prefixed "preset:".
 template_source() {
   local mode="$1" rel="$2"
-  if [ -f "$FRAMEWORK_ROOT/templates/$mode/$rel" ]; then
+  if [ -n "$PRESET_DIR" ] && [ -f "$PRESET_DIR/templates/$mode/$rel" ]; then
+    printf '%s\n' "preset:templates/$mode/$rel"
+  elif [ -n "$PRESET_DIR" ] && [ -f "$PRESET_DIR/templates/scaffold/$rel" ]; then
+    printf '%s\n' "preset:templates/scaffold/$rel"
+  elif [ -f "$FRAMEWORK_ROOT/templates/$mode/$rel" ]; then
     printf '%s\n' "templates/$mode/$rel"
   else
     printf '%s\n' "templates/scaffold/$rel"
   fi
+}
+
+# Absolute path of a template_source value.
+template_abs() {
+  case "$1" in
+    preset:*) printf '%s/%s\n' "$PRESET_DIR" "${1#preset:}" ;;
+    *) printf '%s/%s\n' "$FRAMEWORK_ROOT" "$1" ;;
+  esac
 }
 
 # Ownership policy: "managed" files may be updated by update.sh when unmodified;
@@ -75,7 +101,7 @@ file_policy() {
 config_get() {
   local file="$1" key="$2"
   [ -f "$file" ] || return 0
-  grep -E "^${key}=" "$file" | head -n 1 | cut -d= -f2-
+  { grep -E "^${key}=" "$file" || true; } | head -n 1 | cut -d= -f2-
 }
 
 # Team handle for per-person focus files (tracking/focus/<handle>.md):

@@ -11,7 +11,7 @@ Statuses: **PASSED**, **FAILED**, **NOT RUN**. Re-run the commands below to repr
 | Claude Code plugin validator | `claude plugin validate . --strict` | PASSED |
 | Structure: manifests, skills, agents, adapters, scripts, links, hygiene, docs | `scripts/validate.sh` | PASSED (74 checks with `--no-claude`, incl. `.gitignore` and tracked-artefact checks) |
 | Documentation consistency | `scripts/validate-docs.sh` | PASSED (8 checks) |
-| Test suite | `tests/run.sh` | PASSED: 9 files, 344 assertions, 0 failed (about 2 minutes; re-run 2026-12-18) |
+| Test suite | `tests/run.sh` | PASSED: 10 files, 394 assertions, 0 failed (about 2 minutes; re-run 2026-12-18) |
 | Shell lint | `shellcheck` | NOT RUN: not installed on the dev machine |
 | Linux (bash 4/5, GNU tools) | `tests/run.sh` | NOT RUN: supported by design (`sha256sum` fallback), never executed |
 

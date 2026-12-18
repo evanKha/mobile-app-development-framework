@@ -13,6 +13,7 @@ Summary of decisions taken in Phase 1 (2026-12-09). The full reasoning lives in 
 | [ADR-0007](../architecture/decisions/ADR-0007-script-portability.md) | Scripts target macOS bash 3.2 + POSIX tools. `jq` is optional and nothing else is required | Accepted |
 | [ADR-0008](../architecture/decisions/ADR-0008-living-capability-specs.md) | Living capability specs in `specs/capabilities/`, changed only by archiving a feature or bug delta (ADDED / MODIFIED / REMOVED); project specs are validated by script | Accepted |
 | [ADR-0009](../architecture/decisions/ADR-0009-team-mode-and-project-rules.md) | Team mode with per-person focus files and task owners; IDs from `next-id.sh` scanning every branch; project-owned `.claude/rules/project.md` that may tighten but never weaken framework rules | Accepted |
+| [ADR-0010](../architecture/decisions/ADR-0010-quick-change-profiles-presets-status-json.md) | One-file quick changes with a checked eligibility table; skill profiles as Claude Code deny rules; company presets that override templates; `status.sh --json` and `--dashboard` | Accepted |
 
 ## Defaults chosen without asking (non-critical, reversible)
 

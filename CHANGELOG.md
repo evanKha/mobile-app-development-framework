@@ -35,12 +35,23 @@ All notable changes to this framework are documented here. The format follows [K
 - `scripts/next-id.sh` gives the next FEAT, TASK, BUG, BLK, INC, L, M, ADR or REQ-<DOMAIN> ID by scanning the working tree and every local and remote-tracking branch; feature, bugfix and prd use it. `validate-specs.sh` also reports duplicate BUG files.
 - Project-owned rules: `.claude/rules/project.md` (Context, then rules for Specs, Tasks, Code, Tests, Review, Release, Documentation), created once by init and never updated. Project rules may tighten but never weaken gates, safety rules or the evidence requirement; code review checks the Code and Review rules; completion reports name rules that applied.
 - `tests/scripts/test-team.sh` (36 assertions).
+- Quick change (ADR-0010): `/mobile:feature quick` with a one-file spec (`templates/specification/QUICK-CHANGE.md`) holding the change, an eligibility table, the delta and the acceptance criteria. `validate-specs.sh` rejects it when any eligibility row is "yes". Gate GS, review, tests, archive and release gates are unchanged.
+- `scripts/profile.sh`: skill profiles (`no-store`, `no-discovery`, `no-backend`, `lean`) written as Claude Code `Skill(mobile:…)` deny rules in `.claude/settings.json`; core skills cannot be turned off. `/mobile:project-init` offers it.
+- Company presets: `init.sh --preset DIR` (recorded in `.mobile-framework/config`, `MOBILE_FW_PRESET` overrides); preset templates win over the framework's in init, update and skills; optional `preset.conf` with a suggested profile. Example in `examples/company-preset/`.
+- `status.sh --json` (project, framework, focus, team, tasks, drift, milestones, blockers, learnings, knowledge gaps, specs summary) and `--dashboard` (one screen with progress bars); `/mobile:status dashboard|json`.
+- `docs/guides/CUSTOMISING.md`; a Scripts section in `docs/guides/COMMANDS.md`.
+- `tests/scripts/test-customise.sh` (50 assertions).
 - `.gitignore`, and `validate.sh` checks that it exists and that no OS or build artefacts are tracked.
 ### Changed
+- `status.sh` collects first and then prints; text output adds Profile and Preset lines and renumbers next actions.
 - `detect-platform.sh` never suggests greenfield when it recognises any stack (supported or not), a workspace root, or `.cs`, `.xaml`, `.mm` or `.svelte` sources.
 - The PreToolUse guard also asks before gradle-play-publisher upload and promote tasks and `eas build --auto-submit`.
 - The PreToolUse guard also asks before `flutter`/`dart pub add|remove|upgrade`, `gradlew wrapper`, `expo prebuild --clean`, `cap spm-migration-assistant`, keystore passwords on the command line, `-allowProvisioningUpdates`, `xcodebuild -exportArchive` and `swift package update`.
 - Research notes: Play App Signing requirement, `EncryptedSharedPreferences` deprecation, privacy-manifest key names, Capacitor 9 build tool versions and React Native 0.88 iOS dependency status are now verified.
+
+### Fixed
+- `status.sh` misread a milestone row with an empty cell (columns shifted because `read` merges consecutive tabs).
+- `config_get` aborted a `set -e` script when the key was absent.
 
 ### Removed
 - `platforms/ios-native/.build/` (a SwiftPM cache committed by mistake).

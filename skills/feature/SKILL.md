@@ -1,7 +1,7 @@
 ---
 name: feature
 description: Full new-feature workflow for a mobile app, from requirement to documented, tested code. Assigns FEAT-NNN, runs impact analysis (modules, APIs, native config, permissions, data, store declarations, existing features), writes the four-file spec, asks gate GS, creates the implementation plan and READY tasks, then develops task by task with the platform adapters, code review, testing against acceptance criteria and documentation. Resumes across sessions from the tracking files. Use when the user asks to add, build or implement a feature, user story or enhancement, or to continue a FEAT-NNN or TASK-NNN.
-argument-hint: "<requirement text> | FEAT-NNN | TASK-NNN"
+argument-hint: "<requirement text> | quick <requirement text> | FEAT-NNN | TASK-NNN"
 ---
 
 # /mobile:feature
@@ -16,6 +16,7 @@ Carry one feature through the workflow in `${CLAUDE_PLUGIN_ROOT}/workflows/new-f
 ## Inputs
 `$ARGUMENTS` is one of:
 - **Requirement text** → start a new feature.
+- **`quick <requirement text>`** → start a quick change (see "Quick change" below). The user may also accept a quick change when step 2 finds it eligible.
 - **`FEAT-NNN`** → resume that feature at the step its files show.
 - **`TASK-NNN`** → resume that task (and its feature) at its current state.
 - **Empty** → read `tracking/CURRENT-FOCUS.md`. If it names an active FEAT/TASK, offer to resume it. Otherwise ask for the requirement.
@@ -27,10 +28,17 @@ Preconditions: `tracking/` exists (else stop and point to `/mobile:project-init`
 2. Project session read order from `${CLAUDE_PLUGIN_ROOT}/shared/project-layout.md` (CURRENT-FOCUS, PROJECT-STATUS, BLOCKERS, architecture OVERVIEW and TECHNICAL-STACK).
 3. `${CLAUDE_SKILL_DIR}/reference/resume.md` (how to find the current step) and `${CLAUDE_SKILL_DIR}/reference/impact-analysis.md` (checklist).
 4. Platforms: `.mobile-framework/config` `platforms=`, or `"${CLAUDE_PLUGIN_ROOT}/scripts/detect-platform.sh" --target .`. Then only those adapters: `${CLAUDE_PLUGIN_ROOT}/platforms/<id>/ADAPTER.md`, plus topic files when a step needs them (`native-integration.md`, `testing.md`, `security.md`).
-5. Templates: `${CLAUDE_PLUGIN_ROOT}/templates/specification/feature/` (requirements, technical-design, acceptance-criteria, tasks) and `${CLAUDE_PLUGIN_ROOT}/templates/specification/IMPLEMENTATION-PLAN.md`.
+5. Templates: `${CLAUDE_PLUGIN_ROOT}/templates/specification/feature/` (requirements, technical-design, acceptance-criteria, tasks), `${CLAUDE_PLUGIN_ROOT}/templates/specification/IMPLEMENTATION-PLAN.md`, and for a quick change `${CLAUDE_PLUGIN_ROOT}/templates/specification/QUICK-CHANGE.md`.
+
+## Quick change
+For a small change with no risky impact (copy or label changes, a small UI tweak, a narrow behaviour fix that is not a defect), the spec is one file: `${CLAUDE_PLUGIN_ROOT}/templates/specification/QUICK-CHANGE.md` saved as `specs/features/FEAT-NNN-<slug>/requirements.md`, plus `tasks.md`. It holds the change, an eligibility table, the capability delta, the acceptance criteria and regression scope.
+- Step 2 is the eligibility table instead of the full impact analysis: answer every row from the code, not from the request. Any "yes" → switch to the full flow (create the other files from the feature templates) and tell the user why.
+- Step 3 writes only that file; there is no technical design or implementation plan (step 5 creates tasks directly).
+- Everything else is unchanged: `validate-specs.sh` and gate GS before code, implementation with evidence, code review, tests for every AC, step 9 archive and documentation. Release gates G4–G8 do not change.
+- A quick change is still a `FEAT-NNN`: it appears in BACKLOG, milestones and the feature inventory like any feature.
 
 ## Workflow
-Determine the starting step with `reference/resume.md`, then continue from there. After each step, update `tracking/CURRENT-FOCUS.md` with "Feature step N/9" and the next action.
+Determine the starting step with `reference/resume.md`, then continue from there. A quick change (`Size: quick` on the status line) follows the "Quick change" rules above. After each step, update `tracking/CURRENT-FOCUS.md` with "Feature step N/9" and the next action.
 
 1. **Requirement.** Get the next `FEAT-NNN` from `"${CLAUDE_PLUGIN_ROOT}/scripts/next-id.sh" --target . FEAT` (scans the working tree and every branch; IDs are never reused). Team mode: put the owner on the `_Status:` line. Create `specs/features/FEAT-NNN-<slug>/requirements.md` from the template (status Draft). Ask the user only what blocks the spec: goal, users, scope boundaries, acceptance expectations. Link the PRD item if one exists. Add the feature to "Active features" in PROJECT-STATUS.
 2. **Impact analysis.** Walk `reference/impact-analysis.md`: modules, APIs, native config, permissions, data and storage, store declarations, existing features (brownfield: cite FEATURE-INVENTORY rows and `file:line`), and the living specs it touches: read `specs/capabilities/<domain>/spec.md` for each affected capability and list the requirement IDs that change. Write it into the "Impact analysis" section of `requirements.md`. If it shows an architecture change, stop: draft an ADR proposal with `mobile:mobile-architect` and ask for approval (G3) before continuing.

@@ -47,7 +47,7 @@ At the start of a session, read in this order and stop when you have enough cont
 8. The latest file in `tracking/sessions/`
 
 ## Document templates
-Templates for every document live in the plugin under `${CLAUDE_PLUGIN_ROOT}/templates/`. Copy the template structure and fill it. Delete guidance comments (`<!-- … -->`) once a section is filled. Keep sections that do not apply, with "N/A — <reason>".
+Templates for every document live in the plugin under `${CLAUDE_PLUGIN_ROOT}/templates/`. If `.mobile-framework/config` has `preset=<dir>` (relative paths are from the project root; `MOBILE_FW_PRESET` overrides it) and `<dir>/templates/<same path>` exists, use the preset's file instead. Copy the template structure and fill it. Delete guidance comments (`<!-- … -->`) once a section is filled. Keep sections that do not apply, with "N/A — <reason>".
 
 ## Project rules
 `.claude/rules/project.md` is created once by `/mobile:project-init` and then belongs to the project: `/mobile:update` never changes it (policy "seed"). It holds a Context section and rules per area. Skills read the matching section in their step that loads context, and the completion report names any project rule that changed what they did. A project rule that would remove or weaken an approval gate, a safety rule or the evidence requirement is ignored, and the skill says so.

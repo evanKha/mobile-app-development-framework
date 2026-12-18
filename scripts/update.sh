@@ -77,6 +77,7 @@ P_PLATFORMS="$(config_get "$CFG" platforms)"
 P_DATE="$(date -u +%Y-%m-%d)"
 installed="$(config_get "$CFG" framework_version)"
 case "$P_MODE" in greenfield|brownfield) ;; *) die "config has invalid mode: '$P_MODE'" ;; esac
+preset_load "$CFG"
 
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/mobile-update.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
@@ -93,10 +94,10 @@ while IFS="$(printf '\t')" read -r rel src recorded policy ver; do
   if [ "$policy" != managed ]; then n_seed=$((n_seed + 1)); continue; fi
   i=$((i + 1)); out="$TMP/r$i"
   tsrc="$(template_source "$P_MODE" "$rel")"
-  if [ ! -f "$FRAMEWORK_ROOT/$tsrc" ]; then
+  if [ ! -f "$(template_abs "$tsrc")" ]; then
     printf '%sORPHAN   %s (template no longer shipped; left unchanged)\n' "$prefix" "$rel"; continue
   fi
-  render_template "$FRAMEWORK_ROOT/$tsrc" > "$out"
+  render_template "$(template_abs "$tsrc")" > "$out"
   if [ ! -f "$TARGET/$rel" ]; then
     printf '%sMISSING  %s (deleted in the project; not recreated — re-run init to restore)\n' "$prefix" "$rel"; continue
   fi
@@ -119,7 +120,7 @@ while IFS= read -r rel; do
   [ "$rel" = "CLAUDE.md" ] && continue
   [ -e "$TARGET/$rel" ] && continue
   i=$((i + 1)); out="$TMP/r$i"
-  render_template "$FRAMEWORK_ROOT/$(template_source "$P_MODE" "$rel")" > "$out"
+  render_template "$(template_abs "$(template_source "$P_MODE" "$rel")")" > "$out"
   printf '%sNEW      %s (new in this framework version; created only because the path is free)\n' "$prefix" "$rel"
   printf 'create\t%s\t%s\n' "$rel" "$out" >> "$PLAN"
 done <<EOF

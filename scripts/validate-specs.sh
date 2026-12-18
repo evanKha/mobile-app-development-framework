@@ -120,32 +120,56 @@ for d in "$SP"/features/*/; do
   fi
   wanted "$fid" || continue
   note_checked "$fid"
-  for req in requirements.md acceptance-criteria.md tasks.md; do
-    [ -f "$d/$req" ] || issue ERROR "$fid" "$d" "missing $req"
-  done
-  [ -f "$d/technical-design.md" ] || issue WARNING "$fid" "$d" "no technical-design.md (fine for a small change; say so in requirements.md)"
+  quick=0
+  [ -f "$d/requirements.md" ] && grep -qE '^_Status:.*Size:[[:space:]]*quick' "$d/requirements.md" && quick=1
+  if [ "$quick" -eq 1 ]; then
+    # Quick change (ADR-0010): requirements.md holds the delta and the acceptance criteria.
+    acfile="$d/requirements.md"
+    [ -f "$d/tasks.md" ] || issue ERROR "$fid" "$d" "missing tasks.md"
+    elig="$(awk "$SPECS_AWK_STRIP"'
+      function trim(x) { gsub(/^[[:space:]]+|[[:space:]]+$/, "", x); return x }
+      /^## / { f = ($0 ~ /^## Eligibility[[:space:]]*$/); next }
+      f && /^\|/ && !/^\|[[:space:]-]*\|[[:space:]-]*\|[[:space:]]*$/ {
+        n = split($0, c, "|"); q = trim(c[2]); a = tolower(trim(c[n-1]))
+        if (q == "Check") next
+        if (a == "yes") y = y (y ? "; " : "") q
+        else if (a != "no") u = u (u ? "; " : "") q
+        rows++
+      }
+      END { printf "%d\t%s\t%s\n", rows, y, u }' "$d/requirements.md")"
+    erows="$(printf '%s' "$elig" | cut -f1)"; eyes="$(printf '%s' "$elig" | cut -f2)"; eunk="$(printf '%s' "$elig" | cut -f3)"
+    [ "$erows" -gt 0 ] || issue ERROR "$fid" "$d/requirements.md" "quick change without an '## Eligibility' table"
+    [ -z "$eyes" ] || issue ERROR "$fid" "$d/requirements.md" "not eligible for a quick change ($eyes): use the full feature flow"
+    [ -z "$eunk" ] || issue WARNING "$fid" "$d/requirements.md" "eligibility not answered: $eunk"
+  else
+    acfile="$d/acceptance-criteria.md"
+    for req in requirements.md acceptance-criteria.md tasks.md; do
+      [ -f "$d/$req" ] || issue ERROR "$fid" "$d" "missing $req"
+    done
+    [ -f "$d/technical-design.md" ] || issue WARNING "$fid" "$d" "no technical-design.md (fine for a small change; say so in requirements.md)"
+  fi
   archived=0
   if [ -f "$d/requirements.md" ]; then
     specs_is_archived "$d/requirements.md" && archived=1
     grep -qE '^## Capability changes[[:space:]]*$' "$d/requirements.md" || issue WARNING "$fid" "$d/requirements.md" "no '## Capability changes' section (write the delta, or 'None')"
     check_delta "$fid" "$d/requirements.md" "$archived"
   fi
-  if [ -f "$d/acceptance-criteria.md" ]; then
-    acs="$(awk "$SPECS_AWK_STRIP"' /^\|[[:space:]]*AC-[0-9]+[[:space:]]*\|/ { print }' "$d/acceptance-criteria.md")"
+  if [ -f "$acfile" ]; then
+    acs="$(awk "$SPECS_AWK_STRIP"' /^\|[[:space:]]*AC-[0-9]+[[:space:]]*\|/ { print }' "$acfile")"
     if [ -z "$acs" ]; then
-      issue ERROR "$fid" "$d/acceptance-criteria.md" "no acceptance criteria rows (| AC-n | …)"
+      issue ERROR "$fid" "$acfile" "no acceptance criteria rows (| AC-n | …)"
     else
       dup="$(printf '%s\n' "$acs" | grep -oE '^\|[[:space:]]*AC-[0-9]+' | tr -d '| ' | LC_ALL=C sort | uniq -d | tr '\n' ' ')"
-      [ -z "$dup" ] || issue ERROR "$fid" "$d/acceptance-criteria.md" "duplicate AC IDs: $dup"
+      [ -z "$dup" ] || issue ERROR "$fid" "$acfile" "duplicate AC IDs: $dup"
       known="$(awk -F'\t' -v f="$fid" '$1==f && $2!="REMOVED"{print $3}' "$DELTAS")"
       while IFS= read -r row; do
         [ -n "$row" ] || continue
         ac="$(printf '%s' "$row" | grep -oE 'AC-[0-9]+' | head -n 1)"
         u="$(printf '%s' "$row" | tr 'a-z' 'A-Z')"
-        if printf '%s' "$u" | grep -qE '(^|[^A-Z])WHEN([^A-Z]|$)' && printf '%s' "$u" | grep -qE '(^|[^A-Z])THEN([^A-Z]|$)'; then :; else issue WARNING "$fid" "$d/acceptance-criteria.md" "$ac: criterion is not written as Given / When / Then"; fi
+        if printf '%s' "$u" | grep -qE '(^|[^A-Z])WHEN([^A-Z]|$)' && printf '%s' "$u" | grep -qE '(^|[^A-Z])THEN([^A-Z]|$)'; then :; else issue WARNING "$fid" "$acfile" "$ac: criterion is not written as Given / When / Then"; fi
         for r in $(printf '%s' "$row" | grep -oE 'REQ-[A-Z][A-Z0-9]*-[0-9]{3,}' || true); do
           if ! cap_has "$r" && ! printf '%s\n' "$known" | grep -qx "$r"; then
-            issue WARNING "$fid" "$d/acceptance-criteria.md" "$ac links $r, which is neither in a capability spec nor ADDED/MODIFIED by this feature"
+            issue WARNING "$fid" "$acfile" "$ac links $r, which is neither in a capability spec nor ADDED/MODIFIED by this feature"
           fi
         done
       done <<EOF
