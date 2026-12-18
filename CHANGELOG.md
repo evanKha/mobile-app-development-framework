@@ -21,10 +21,18 @@ All notable changes to this framework are documented here. The format follows [K
 - Workflows `idea-to-mvp`, `bug-fix`, `modernization`, `app-testing`, `app-release`, `app-maintenance`.
 - `scripts/validate-docs.sh` (command references, cited paths, placeholders, markdown hygiene, workflow index, ADR numbering, dated `Verified:` lines, status counts), run by `validate.sh`, and `tests/scripts/test-validate-docs.sh` with injected-defect negative tests for both validators.
 - Getting-started and commands guides (`docs/guides/`), greenfield and brownfield examples (`examples/`), and a validation report (`docs/validation/`).
+- Use-case coverage review (`docs/validation/USE-CASE-COVERAGE.md`): 100 assumed scenarios checked against the framework.
+- `/mobile:deploy ota <publish|rollout|rollback>` for React Native (EAS Update) and Capacitor live updates, each action gate G8, with `skills/deploy/reference/ota.md`, an "OTA updates" table in RELEASE-STATUS and RELEASE-HISTORY, an OTA step in the hotfix path and a live-update section in the Capacitor adapter.
+- `detect-platform.sh` reports `unsupported:` (Cordova, .NET MAUI, Xamarin, .NET, NativeScript, Kotlin Multiplatform) and `monorepo:` with candidate app directories; four new fixtures.
+- `.gitignore`, and `validate.sh` checks that it exists and that no OS or build artefacts are tracked.
 ### Changed
+- `detect-platform.sh` never suggests greenfield when it recognises any stack (supported or not), a workspace root, or `.cs`, `.xaml`, `.mm` or `.svelte` sources.
 - The PreToolUse guard also asks before gradle-play-publisher upload and promote tasks and `eas build --auto-submit`.
 - The PreToolUse guard also asks before `flutter`/`dart pub add|remove|upgrade`, `gradlew wrapper`, `expo prebuild --clean`, `cap spm-migration-assistant`, keystore passwords on the command line, `-allowProvisioningUpdates`, `xcodebuild -exportArchive` and `swift package update`.
 - Research notes: Play App Signing requirement, `EncryptedSharedPreferences` deprecation, privacy-manifest key names, Capacitor 9 build tool versions and React Native 0.88 iOS dependency status are now verified.
+
+### Removed
+- `platforms/ios-native/.build/` (a SwiftPM cache committed by mistake).
 
 ## [0.1.0] - 2026-12-09
 ### Added

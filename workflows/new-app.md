@@ -3,7 +3,7 @@
 **Entry command:** `/mobile:project-init greenfield`. The detailed steps are in `skills/project-init/reference/greenfield.md`.
 
 ## Entry criteria
-- The target repository has no app source code (`detect-platform.sh` suggests `greenfield`), or the user confirms a new app.
+- The target repository has no app source code (`detect-platform.sh` suggests `greenfield`, with `unsupported: none` and `monorepo: no`), or the user confirms a new app.
 - The user can answer basic questions about the idea, or will provide them over time.
 
 ## Steps

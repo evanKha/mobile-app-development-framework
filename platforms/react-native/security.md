@@ -83,7 +83,7 @@ Do not expose native capabilities to arbitrary web content through `onMessage` b
 
 ## 8. OTA updates (EAS Update)
 
-- `eas update` changes the JS and assets that users run without store review: it is **gate G8** and guarded by `guard.sh`. Run only through `/mobile:deploy` with explicit approval per update.
+- `eas update` changes the JS and assets that users run without store review: it is **gate G8** and guarded by `guard.sh`. Run only through `/mobile:deploy ota` with explicit approval per update (procedure: `${CLAUDE_PLUGIN_ROOT}/skills/deploy/reference/ota.md`).
 - Policy to record in `docs/release/`: which channels/branches exist, who may publish, how `runtimeVersion` ties updates to compatible binaries, rollback procedure, and that OTA updates must stay within store rules for interpreted code.
 - Integrity: EAS Update code signing verifies each update's signature in the app. Available only on Production or Enterprise plans. Commands: `npx expo-updates codesigning:generate ...`, `npx expo-updates codesigning:configure ...`, `eas update --private-key-path <path>`. Config: `expo.updates.codeSigningCertificate`, `expo.updates.codeSigningMetadata` (`keyid`, `alg`). Keep the private key outside the repo (KMS or password manager); commit the certificate. Key generation and rotation are signing-material operations (safety rule 2, approval). https://docs.expo.dev/eas-update/code-signing/
 

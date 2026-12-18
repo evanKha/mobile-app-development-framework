@@ -41,7 +41,7 @@ All 27 skills are invoked as `/mobile:<name>`. Arguments in `[ ]` are optional. 
 | `/mobile:app-store-preparation [all\|listing\|screenshots\|privacy\|rating\|review-access\|compliance] [ios\|android]` | Store listing and declarations |
 | `/mobile:ios-deployment <readiness\|upload\|testflight\|submit\|release\|phased>` | iOS procedure |
 | `/mobile:android-deployment <readiness\|upload\|track\|rollout\|halt>` | Google Play procedure |
-| `/mobile:deploy status\|upload\|beta\|submit\|release\|rollout\|pause\|halt\|resume\|checkin` | Orchestrate submission and rollout (gates G7, G8). One approval per action |
+| `/mobile:deploy status\|upload\|beta\|submit\|release\|rollout\|pause\|halt\|resume\|ota\|checkin` | Orchestrate submission, rollout and OTA updates (gates G7, G8). One approval per action |
 | `/mobile:monitor [release <version>\|crashes\|vitals\|reviews\|incident]` | Read-only post-release monitoring |
 | `/mobile:maintain [check\|dependencies\|platform-policy\|expiry\|debt]` | Recurring read-only maintenance review |
 

@@ -1,0 +1,7 @@
+{
+  "name": "fixture-cordova",
+  "dependencies": {
+    "cordova-android": "13.0.0",
+    "cordova-ios": "7.1.0"
+  }
+}

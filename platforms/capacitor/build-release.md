@@ -109,6 +109,14 @@ From https://capacitorjs.com/docs/guides/environment-specific-configurations (ve
 - Signing material is injected from the CI secret store at build time and removed afterwards. Never echo it. Configuring new CI secrets is an approval item.
 - Fail the pipeline if `capacitor.config.*` contains `server.url` for a release job.
 
+## Live updates (OTA)
+
+- A live update replaces the web bundle (`webDir` content) of an installed binary without a store release. It comes from a live-update plugin or service the project integrates, not from the Capacitor CLI commands this adapter documents.
+- Only web-layer changes qualify. A change to native code, plugin versions, `capacitor.config.*` native options, permissions or the iOS/Android projects needs a store build: the binary and the bundle must stay compatible.
+- Publishing, changing the rollout of, or rolling back a live update is gate G8 through `/mobile:deploy ota` (`${CLAUDE_PLUGIN_ROOT}/skills/deploy/reference/ota.md`). Record the service, channels, who may publish and the rollback procedure in `docs/release/` before the first update.
+- Adding a live-update service is a feature with an ADR (`/mobile:feature`): it changes the security model (who can ship code to users), the privacy declarations and the release process.
+- Unverified: commands, rollout features and signing options of specific live-update services. Read the service's official docs on the day and record URL and date in the release plan.
+
 ## Artifacts to record (input to `/mobile:release`)
 
 | Item | Example location |

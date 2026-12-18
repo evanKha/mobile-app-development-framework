@@ -32,7 +32,10 @@ Set up a mobile app repository so that every later session and command works fro
 ## Workflow
 1. **Inspect the target (read-only).** Run:
    `"${CLAUDE_PLUGIN_ROOT}/scripts/detect-platform.sh" --target "<target>"`
-   Note `mode_suggestion`, `platforms`, versions, `existing_docs` and evidence. Also run `git status --short` (if it is a git repo) and report uncommitted changes. Do not proceed with uncommitted changes in files init would touch without telling the user.
+   Note `mode_suggestion`, `platforms`, `unsupported`, `monorepo`, versions, `existing_docs` and evidence.
+   - `monorepo: yes` → stop and ask which app is in scope; re-run detection and init with `--target <app dir>` (the evidence line lists candidates).
+   - `unsupported` not `none` → the repo holds a stack without an adapter (for example `cordova`, `dotnet-maui`, `xamarin`, `nativescript`, `kotlin-multiplatform`). It is an **existing app**: never propose greenfield. Tell the user which parts the framework cannot guide (stack-specific build, test and release steps), offer brownfield init for the process layer only, and for `cordova` point to `/mobile:migrate cordova-to-capacitor`. For `kotlin-multiplatform`, the native hosts use their adapters and the shared module is reviewed without one.
+   Also run `git status --short` (if it is a git repo) and report uncommitted changes. Do not proceed with uncommitted changes in files init would touch without telling the user.
 2. **Select the mode.** If the arguments name a mode, use it. Otherwise propose the suggested mode with its evidence, and ask the user to confirm "new application" or "existing application". If detection and the user disagree, follow the user and record the discrepancy.
 3. **Plan the scaffold.** Run the dry run:
    `"${CLAUDE_PLUGIN_ROOT}/scripts/init.sh" --target "<target>" --mode <mode> --name "<name>" --platforms "<platforms>"`

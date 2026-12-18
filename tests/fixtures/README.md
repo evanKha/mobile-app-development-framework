@@ -10,3 +10,7 @@ Synthetic projects used by `tests/` to exercise detection, initialisation and up
 | `flutter-app` | Flutter | — |
 | `ios-native-app` | Swift / SwiftUI | `docs/existing-notes.md` |
 | `android-native-app` | Kotlin / Compose | `tracking/BACKLOG.md` |
+| `cordova-app` | Cordova (no adapter; reported as `unsupported`) | — |
+| `maui-app` | .NET MAUI (no adapter; reported as `unsupported`) | — |
+| `kmp-app` | Kotlin Multiplatform (native hosts detected, shared module reported as `unsupported`) | — |
+| `monorepo-app` | npm workspaces with a Capacitor app under `apps/mobile` | — |

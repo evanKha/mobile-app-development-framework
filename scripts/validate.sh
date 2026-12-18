@@ -151,6 +151,14 @@ EOF
 # ---------- 8. Hygiene ----------
 [ ! -f CLAUDE.md ] && pass "no CLAUDE.md at plugin root" || fail "CLAUDE.md at plugin root is not loaded for plugin users"
 [ ! -d bin ] && pass "no top-level bin/" || fail "top-level bin/ blocks claude.ai/Cowork installs"
+[ -f .gitignore ] && pass ".gitignore present" || fail ".gitignore missing (OS and build artefacts can be committed)"
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  junk="$(git ls-files | grep -E '(^|/)(\.DS_Store|Thumbs\.db)$|(^|/)(\.build|DerivedData|node_modules|xcuserdata|\.gradle|\.dart_tool)/' || true)"
+  if [ -z "$junk" ]; then pass "no OS or build artefacts tracked"
+  else fail "OS or build artefacts tracked by git:"; printf '%s\n' "$junk" | sed 's/^/  /'; fi
+else
+  notrun "tracked artefacts check (not a git work tree)"
+fi
 if grep -rIlE '(-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35})' --exclude-dir=.git . >/dev/null 2>&1; then
   fail "possible secret material committed:"; grep -rIlE '(-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35})' --exclude-dir=.git .
 else

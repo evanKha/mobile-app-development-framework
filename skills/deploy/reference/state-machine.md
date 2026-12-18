@@ -43,7 +43,10 @@ Ask about these settings **before** the `submit` approval, and state the consequ
 
 Framework recommendation: Apple **Manual** release and Play **managed publishing on**, so G8 stays a separate decision. If the user keeps an automatic option, the `submit` approval is also the G8 decision: the request must say so, and G8 preconditions (monitoring source and rollback plan with agreed thresholds) must be met before asking.
 
-## 4. Unverified (do not rely on without checking the console or official page that day)
+## 4. OTA updates
+OTA actions (`ota publish | rollout | rollback`) run beside the store stages and never change them. They are allowed only while the target binary is ROLLING_OUT or RELEASED on its platform, and are refused while that platform is HALTED unless the OTA action is the rollback or the fix the halt is waiting for (the G8 question must say which). Details: `ota.md` in this folder.
+
+## 5. Unverified (do not rely on without checking the console or official page that day)
 - Review durations on either store; Apple expedited review availability.
 - Whether Play reviews releases on closed and open testing tracks, and how long they take.
 - Exact Play Console wording of statuses.

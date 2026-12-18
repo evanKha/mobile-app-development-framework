@@ -4,8 +4,9 @@
 A store binary cannot be recalled from devices that installed it, and a build number cannot be reused. The plan therefore lists, fastest first:
 1. **Stop further spread**: pause the iOS phased release (possible for up to 30 days in total; https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/) or halt the Play staged rollout (https://support.google.com/googleplay/android-developer/answer/6346149). Both verified 2026-12-09 in the framework research notes; re-verify on the day. Executed only by `/mobile:deploy halt` with G8 approval.
 2. **Switch the faulty path off without a build**: server-side flags or remote configuration that exist *in this build*. List their names in the plan; a flag that is not in the shipped build does not help.
-3. **Backend compatibility**: if the release depends on backend changes, state whether old app builds keep working if the backend is rolled back, and the reverse.
-4. **Hotfix release** with a higher version and build number (section 3).
+3. **OTA update** (React Native with EAS Update, or Capacitor with a live-update service already in this build): only when the fix has no native part and the OTA policy is recorded. Same gates G4–G5 on the fix, then G8 through `/mobile:deploy ota` (`${CLAUDE_PLUGIN_ROOT}/skills/deploy/reference/ota.md`). Not available for native iOS, native Android or Flutter in this framework.
+4. **Backend compatibility**: if the release depends on backend changes, state whether old app builds keep working if the backend is rolled back, and the reverse.
+5. **Hotfix release** with a higher version and build number (section 3).
 
 If phased release / staged rollout is not used, mitigation 1 does not exist: say so in the plan so the user can decide with that knowledge.
 

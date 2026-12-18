@@ -8,6 +8,8 @@ Platform knowledge, loaded on demand (ADR-0005). A skill first identifies the ap
 
 The project's recorded choice is in `.mobile-framework/config` (`platforms=`).
 
+Stacks the detector recognises but has no adapter for are listed under `unsupported:` (`cordova`, `dotnet-maui`, `xamarin`, `dotnet`, `nativescript`, `kotlin-multiplatform`). They mark the repository as an existing app; skills must not load an adapter for them or guess stack-specific commands. A workspace root (npm/pnpm workspaces, Nx, Turborepo, Lerna, Melos) reports `monorepo: yes` and candidate app directories; run the detector again with `--target <app dir>`.
+
 | Platform id | Stack | Tier | Files |
 |---|---|---|---|
 | `capacitor` | Capacitor (web app in a native shell) | 1 | ADAPTER, architecture, native-integration, testing, security, performance, build-release, upgrades, troubleshooting |

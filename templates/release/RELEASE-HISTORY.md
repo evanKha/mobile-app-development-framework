@@ -17,6 +17,11 @@ Never record secrets, credentials, API key contents or tester personal data. Art
 |---|---|---|---|---|---|---|---|---|
 <!-- Actions: upload, beta distribution, submit for review, review result, release, rollout % change, pause/halt, resume, complete. Result: PASSED / FAILED / pending, with the store's status text. -->
 
+## OTA updates
+| Date (time, timezone) | Platform | Target binary (version, build, runtime) | Channel | Update group | Commit | Action | Rollout % | Result | Approval (gate, decision log date) |
+|---|---|---|---|---|---|---|---|---|---|
+<!-- Only for React Native (EAS Update) or Capacitor live updates, written by /mobile:deploy ota. Actions: publish, rollout % change, rollback. -->
+
 ## Releases
 ### x.y.z — YYYY-MM-DD
 - **Type:** regular | hotfix (BUG-NNN)

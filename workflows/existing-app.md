@@ -43,4 +43,5 @@ flowchart TD
 | Build or tests fail | Record FAILED with the key output lines and add a TECHNICAL-DEBT entry. **Do not fix** |
 | Existing `docs/` uses another structure | Keep it. Link it from `docs/README.md`. Ask before moving anything |
 | Secrets found in the repo | Record type and location only in SECURITY.md. Recommend rotation. Never print the value |
-| Monorepo with several apps | Ask which app(s) are in scope. Run init per app root, or document the shared root explicitly |
+| Monorepo with several apps (`monorepo: yes`) | Ask which app(s) are in scope. Run init per app root with `--target <app dir>`, or document the shared root explicitly |
+| Stack without an adapter (`unsupported` is not `none`) | Treat as an existing app, never greenfield. Record the stack in BASELINE.md and the guidance gap in TECHNICAL-DEBT.md. Cordova: propose `/mobile:migrate cordova-to-capacitor` (gate GM). Others: process layer only, platform steps NOT RUN with the reason |

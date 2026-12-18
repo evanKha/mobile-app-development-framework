@@ -13,5 +13,10 @@
 | Store | Track | Version / build | Status | Rollout % | Updated |
 |---|---|---|---|---|---|
 
+## OTA updates
+<!-- Only for React Native (EAS Update) or Capacitor live updates. Written by /mobile:deploy ota. -->
+| Channel | Runtime / binary | Update group | Commit | Rollout % | Status | Updated |
+|---|---|---|---|---|---|---|
+
 ## History
 See `docs/release/RELEASE-HISTORY.md`.

@@ -64,7 +64,7 @@ Use the package manager from the lockfile. `npm` is shown; substitute `yarn` / `
 | Android release bundle (bare) | `npx react-native build-android --mode=release` or `cd android && ./gradlew bundleRelease` | Needs signing config. Output `android/app/build/outputs/bundle/release/app-release.aab` |
 | Cloud build (EAS) | `eas build --platform ios|android|all` (`--profile <name>`) | Uses Expo account and EAS credentials. Ask before first run (account, cost, credential creation are user decisions) |
 | Store submission (EAS) | `eas submit` | **Gate G7.** Guarded. Only via `/mobile:deploy` |
-| OTA update (EAS) | `eas update` | **Gate G8** (ships JS to users). Guarded. Only via `/mobile:deploy` |
+| OTA update (EAS) | `eas update`, `eas update:edit`, `eas update:rollback` | **Gate G8** (ships JS to users). Guarded. Only via `/mobile:deploy ota` |
 | Type check / lint / tests | `npx tsc --noEmit`, `npx eslint .`, `npx jest` (or the `package.json` scripts) | No approval. Prefer the project's own scripts |
 
 Details: build commands in [build-release.md](build-release.md), test commands in [testing.md](testing.md), cache and native cleanup in [troubleshooting.md](troubleshooting.md).

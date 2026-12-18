@@ -1,0 +1,11 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build and tool caches (never part of the plugin)
+.build/
+DerivedData/
+node_modules/
+xcuserdata/
+.gradle/
+.dart_tool/
