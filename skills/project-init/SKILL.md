@@ -44,11 +44,12 @@ Set up a mobile app repository so that every later session and command works fro
 4. **Gate GI.** Ask for approval to apply the plan. Without approval, stop with outcome `NEEDS APPROVAL (GI)`.
 5. **Apply.** Re-run the same command with `--apply`. Capture the output as evidence. If any `PROPOSE` lines appear, list the `.proposed` files and offer to help merge them. Never merge without approval.
 6. **Profile (optional).** Ask whether the team will skip whole areas: store publishing, product discovery, backend design. If yes, run `"${CLAUDE_PLUGIN_ROOT}/scripts/profile.sh" --target "<target>" --set <profile>` (dry run; `--list` shows profiles; a preset's `preset.conf` may suggest one), show the deny rules it adds to `.claude/settings.json`, and apply with `--apply` only after the user approves that settings change. Never turn off a profile-protected core skill; the script does not allow it.
-7. **Continue by mode.** Follow the reference file loaded in step 3:
+7. **Issue tracker (optional).** If the team uses GitHub Issues, Jira or OpenProject, offer `"${CLAUDE_PLUGIN_ROOT}/scripts/tracker.sh" --target "<target>" --setup <tracker> [--repo OWNER/NAME | --project KEY]` (dry run, then `--apply` after approval). Every event starts in `suggest` mode. See `${CLAUDE_PLUGIN_ROOT}/shared/tracker-sync.md`.
+8. **Continue by mode.** Follow the reference file loaded in step 3:
    - Greenfield → `reference/greenfield.md` (discovery to development planning, phased approvals G1–G3).
    - Brownfield → `reference/brownfield.md` (discovery, technology detection, baseline audit, feature inventory, baseline validation).
    The user may stop after any phase. Record where you stopped in `tracking/CURRENT-FOCUS.md`.
-8. **Report** using the completion report format.
+9. **Report** using the completion report format.
 
 ## Agent delegation
 | Step | Agent |

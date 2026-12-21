@@ -1,6 +1,6 @@
 # FEAT-NNN: <title> — quick change
 
-_Status: Draft · Size: quick · Owner:_
+_Status: Draft · Size: quick · Owner: · Issue:_
 
 <!--
 Quick change (ADR-0010): one file instead of requirements + technical-design + acceptance-criteria.

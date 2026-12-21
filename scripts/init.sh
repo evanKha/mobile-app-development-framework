@@ -2,7 +2,9 @@
 # Initialise the framework's project knowledge structure in an application repository.
 #
 # Usage:
-#   init.sh --target DIR --mode greenfield|brownfield [--name NAME] [--platforms "a b"] [--preset DIR] [--apply]
+#   init.sh --target DIR --mode greenfield|brownfield|planning [--name NAME] [--platforms "a b"] [--preset DIR] [--planning DIR] [--apply]
+#   --mode planning: a planning-only repository shared by several code repositories (ADR-0011).
+#   --planning DIR: link this code repository to a planning repository (read-only from here).
 #   --preset DIR: company preset whose templates/ override the framework's (ADR-0010).
 #
 # Default is a DRY RUN: it prints the plan and writes nothing.
@@ -15,7 +17,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 . "$SCRIPT_DIR/lib/common.sh"
 
-TARGET=""; MODE=""; NAME=""; PLATFORMS=""; APPLY=0; PRESET=""
+TARGET=""; MODE=""; NAME=""; PLATFORMS=""; APPLY=0; PRESET=""; PLANNING=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --target) TARGET="${2:-}"; shift 2 ;;
@@ -23,15 +25,16 @@ while [ $# -gt 0 ]; do
     --name) NAME="${2:-}"; shift 2 ;;
     --platforms) PLATFORMS="${2:-}"; shift 2 ;;
     --preset) PRESET="${2:-}"; shift 2 ;;
+    --planning) PLANNING="${2:-}"; shift 2 ;;
     --apply) APPLY=1; shift ;;
     --dry-run) APPLY=0; shift ;;
-    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
     *) die "unknown argument: $1" ;;
   esac
 done
 
 [ -n "$TARGET" ] || die "--target is required"
-case "$MODE" in greenfield|brownfield) ;; *) die "--mode must be greenfield or brownfield" ;; esac
+case "$MODE" in greenfield|brownfield|planning) ;; *) die "--mode must be greenfield, brownfield or planning" ;; esac
 TARGET="$(abs_dir "$TARGET")"
 [ "$TARGET" != "$FRAMEWORK_ROOT" ] || die "refusing to initialise the framework repository itself"
 [ -w "$TARGET" ] || die "target is not writable: $TARGET"
@@ -42,6 +45,15 @@ fi
 preset_load "$TARGET/.mobile-framework/config"
 # Stored relative to the project when the preset lives inside it (portable for the team).
 PRESET_REC="${PRESET_DIR#"$TARGET"/}"
+PLANNING_REC=""
+if [ -n "$PLANNING" ]; then
+  [ "$MODE" != planning ] || die "--planning links a code repository; a planning repository cannot link to another"
+  [ -f "$PLANNING/.mobile-framework/config" ] || die "not an initialised planning repository: $PLANNING"
+  [ "$(config_get "$PLANNING/.mobile-framework/config" mode)" = planning ] || die "$PLANNING was not initialised with --mode planning"
+  PLANNING_ABS="$(cd "$PLANNING" && pwd)"
+  # Relative path from the project when possible (sibling checkouts and submodules stay portable).
+  PLANNING_REC="$(relpath "$PLANNING_ABS" "$TARGET")"
+fi
 
 if [ -z "$PLATFORMS" ]; then
   PLATFORMS="$("$SCRIPT_DIR/detect-platform.sh" --target "$TARGET" | sed -n 's/^platforms: //p')"
@@ -79,7 +91,7 @@ write_file() { # src_rendered dest
   cp "$1" "$2"
 }
 
-printf '%sTarget: %s\n%sMode: %s · Platforms: %s · Framework: %s%s\n\n' "$prefix" "$TARGET" "$prefix" "$MODE" "$PLATFORMS" "$FRAMEWORK_VERSION" "${PRESET_DIR:+ · Preset: $PRESET_DIR}"
+printf '%sTarget: %s\n%sMode: %s · Platforms: %s · Framework: %s%s%s\n\n' "$prefix" "$TARGET" "$prefix" "$MODE" "$PLATFORMS" "$FRAMEWORK_VERSION" "${PRESET_DIR:+ · Preset: $PRESET_DIR}" "${PLANNING_REC:+ · Planning: $PLANNING_REC}"
 
 while IFS= read -r rel; do
   [ -n "$rel" ] || continue
@@ -139,12 +151,16 @@ if [ "$APPLY" -eq 1 ]; then
       printf 'framework_version=%s\n' "$FRAMEWORK_VERSION"
       printf 'initialized=%s\n' "$P_DATE"
       [ -z "$PRESET_REC" ] || printf 'preset=%s\n' "$PRESET_REC"
+      [ -z "$PLANNING_REC" ] || printf 'planning=%s\n' "$PLANNING_REC"
     } > "$CONFIG"
     say CREATE ".mobile-framework/config"
   else
     say SKIP ".mobile-framework/config (exists; re-run creates missing files only)"
     if [ -n "$PRESET_REC" ] && [ -z "$(config_get "$CONFIG" preset)" ]; then
       printf 'preset=%s\n' "$PRESET_REC" >> "$CONFIG"; say UPDATE ".mobile-framework/config (preset=$PRESET_REC)"
+    fi
+    if [ -n "$PLANNING_REC" ] && [ -z "$(config_get "$CONFIG" planning)" ]; then
+      printf 'planning=%s\n' "$PLANNING_REC" >> "$CONFIG"; say UPDATE ".mobile-framework/config (planning=$PLANNING_REC)"
     fi
   fi
   [ -f "$META_DIR/.gitignore" ] || printf 'backups/\n' > "$META_DIR/.gitignore"

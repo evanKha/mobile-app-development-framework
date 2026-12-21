@@ -76,7 +76,7 @@ P_MODE="$(config_get "$CFG" mode)"
 P_PLATFORMS="$(config_get "$CFG" platforms)"
 P_DATE="$(date -u +%Y-%m-%d)"
 installed="$(config_get "$CFG" framework_version)"
-case "$P_MODE" in greenfield|brownfield) ;; *) die "config has invalid mode: '$P_MODE'" ;; esac
+case "$P_MODE" in greenfield|brownfield|planning) ;; *) die "config has invalid mode: '$P_MODE'" ;; esac
 preset_load "$CFG"
 
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/mobile-update.XXXXXX")"

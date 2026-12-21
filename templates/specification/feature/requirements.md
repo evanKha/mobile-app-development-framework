@@ -1,6 +1,6 @@
 # FEAT-NNN: <title> — requirements
 
-_Status: Draft | Approved (GS, YYYY-MM-DD) | Archived (YYYY-MM-DD) · PRD link: · Owner:_
+_Status: Draft | Approved (GS, YYYY-MM-DD) | Archived (YYYY-MM-DD) · PRD link: · Owner: · Issue:_
 
 ## Business context
 ## Problem statement

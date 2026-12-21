@@ -30,6 +30,13 @@ case "$KIND" in
   *) die "unknown KIND: $KIND" ;;
 esac
 
+# In a code repository linked to a planning repository (ADR-0011), FEAT, milestone and
+# requirement IDs belong to the planning repository: scan it instead.
+SCAN="$TARGET"; from=""
+case "$KIND" in
+  FEAT|M|REQ-*) pl="$(planning_dir "$TARGET")"; if [ -n "$pl" ]; then SCAN="$pl"; from=" in planning repo $pl"; fi ;;
+esac
+
 # An ID is KIND-digits not preceded by a letter, digit or "-" (so L-001 never matches URL-001).
 PAT="(^|[^A-Za-z0-9-])${KIND}-[0-9]+"
 PATHS="specs docs tracking plans"
@@ -40,23 +47,23 @@ extract() { grep -oE "${KIND}-[0-9]+" | sed "s/^${KIND}-//"; }
 
 # Working tree: file contents and file names.
 for p in $PATHS; do
-  [ -d "$TARGET/$p" ] || continue
-  { grep -rhoE "$PAT" "$TARGET/$p" 2>/dev/null || true; } | extract >> "$NUMS" || true
-  { find "$TARGET/$p" -name "${KIND}-*" 2>/dev/null || true; } | sed 's|.*/||' | extract >> "$NUMS" || true
+  [ -d "$SCAN/$p" ] || continue
+  { grep -rhoE "$PAT" "$SCAN/$p" 2>/dev/null || true; } | extract >> "$NUMS" || true
+  { find "$SCAN/$p" -name "${KIND}-*" 2>/dev/null || true; } | sed 's|.*/||' | extract >> "$NUMS" || true
 done
 
 nrefs=0
-if git -C "$TARGET" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  prefix="$(git -C "$TARGET" rev-parse --show-prefix)"
+if git -C "$SCAN" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  prefix="$(git -C "$SCAN" rev-parse --show-prefix)"
   set -f
   specs=""; for p in $PATHS; do specs="$specs ${prefix}$p"; done
-  for ref in $(git -C "$TARGET" for-each-ref --format='%(refname)' refs/heads refs/remotes); do
+  for ref in $(git -C "$SCAN" for-each-ref --format='%(refname)' refs/heads refs/remotes); do
     case "$ref" in */HEAD) continue ;; esac
     nrefs=$((nrefs + 1))
     # shellcheck disable=SC2086
-    { git -C "$TARGET" grep -hoE "$PAT" "$ref" -- $specs 2>/dev/null || true; } | extract >> "$NUMS" || true
+    { git -C "$SCAN" grep -hoE "$PAT" "$ref" -- $specs 2>/dev/null || true; } | extract >> "$NUMS" || true
     # shellcheck disable=SC2086
-    { git -C "$TARGET" ls-tree -r --name-only "$ref" -- $specs 2>/dev/null || true; } | tr "/" "\n" | grep -E "^${KIND}-[0-9]" | extract >> "$NUMS" || true
+    { git -C "$SCAN" ls-tree -r --name-only "$ref" -- $specs 2>/dev/null || true; } | tr "/" "\n" | grep -E "^${KIND}-[0-9]" | extract >> "$NUMS" || true
   done
   set +f
 fi
@@ -64,7 +71,7 @@ fi
 max="$(awk '{ n = $0 + 0; if (n > m) m = n } END { print m + 0 }' "$NUMS")"
 printf "%s-%0${width}d\n" "$KIND" $((max + 1))
 if [ "$max" -gt 0 ]; then
-  printf "next-id: highest %s-%0${width}d · scanned working tree + %d branch(es)\n" "$KIND" "$max" "$nrefs" >&2
+  printf "next-id: highest %s-%0${width}d · scanned working tree + %d branch(es)%s\n" "$KIND" "$max" "$nrefs" "$from" >&2
 else
-  printf 'next-id: no %s IDs found · scanned working tree + %d branch(es)\n' "$KIND" "$nrefs" >&2
+  printf 'next-id: no %s IDs found · scanned working tree + %d branch(es)%s\n' "$KIND" "$nrefs" "$from" >&2
 fi

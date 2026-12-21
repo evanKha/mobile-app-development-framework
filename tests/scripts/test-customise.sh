@@ -28,7 +28,7 @@ rm -f "$F"/*.bak
 "$ROOT/scripts/spec-archive.sh" --target "$Q" FEAT-005 --apply >/dev/null; rc=$?
 assert_eq "$rc" 0 "quick change archives"
 assert_contains "$(cat "$Q/specs/capabilities/ui/spec.md")" "### REQ-UI-001: Basket label" "quick delta merged"
-assert_contains "$(grep -m1 '^_Status' "$F/requirements.md")" "Size: quick · Owner: · Archived (" "quick change marked Archived"
+assert_contains "$(grep -m1 '^_Status' "$F/requirements.md")" "Size: quick · Owner: · Issue: · Archived (" "quick change marked Archived"
 
 # ---------- Presets ----------
 P="$TMPD/app"; cp -R "$FIXTURES/react-native-app" "$P"

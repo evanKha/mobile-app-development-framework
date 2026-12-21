@@ -8,6 +8,10 @@ Git-tracked documentation in this repository is authoritative: `docs/`, `specs/`
 ## Project rules
 `.claude/rules/project.md` belongs to this project: context and rules per area (specs, tasks, code, tests, review, release, documentation). Apply the matching section on top of these rules. A project rule may add or tighten a requirement; it never removes an approval gate, a safety rule or the evidence requirement. If one tries to, follow these rules and say so.
 
+## Planning repository (multi-repo products)
+- If `.mobile-framework/config` has `planning=<path>`, this is a **linked code repository**. Read product documents, `tracking/MILESTONES.md`, feature `requirements.md` (with the capability delta) and `specs/capabilities/` from the planning repository. Never edit files there from this repository: changes to them are made in a planning-repository session (report what should change). This repository keeps its own technical design, platform acceptance criteria, tasks and tracking for each `FEAT-NNN` of the planning repository.
+- If `mode=planning`, this is the **planning repository**: no application code, technical designs or tasks here; FEAT, REQ and milestone IDs are allocated here, and features are archived here once every linked repository's tasks are done.
+
 ## Session read order
 1. `tracking/CURRENT-FOCUS.md`, or in team mode (folder `tracking/focus/` exists) your own `tracking/focus/<handle>.md` as printed at session start
 2. `tracking/PROJECT-STATUS.md`

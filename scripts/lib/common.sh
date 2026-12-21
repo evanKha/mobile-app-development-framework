@@ -111,3 +111,41 @@ fw_handle() {
   [ -n "$h" ] || h="$(git -C "$dir" config user.name 2>/dev/null || true)"
   printf '%s' "$h" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//'
 }
+
+# Linked planning repository (ADR-0011). A code repository names it with "planning=" in
+# .mobile-framework/config (relative to the project root) or MOBILE_FW_PLANNING.
+# Prints its absolute path, nothing when not linked; dies when configured but missing.
+planning_dir() { # project-dir
+  local t="$1" p="${MOBILE_FW_PLANNING:-}"
+  [ -n "$p" ] || p="$(config_get "$t/.mobile-framework/config" planning)"
+  [ -n "$p" ] || return 0
+  case "$p" in /*) ;; *) p="$t/$p" ;; esac
+  [ -f "$p/.mobile-framework/config" ] || die "planning repository not found: $p (set MOBILE_FW_PLANNING to its path on this machine)"
+  (cd "$p" && pwd)
+}
+
+# Code repositories listed in a planning repository's tracking/REPOS.md:
+# "name<TAB>absolute-or-unresolved path" per row (paths are relative to the planning repo).
+planning_repos() { # planning-dir
+  local pl="$1"
+  [ -f "$pl/tracking/REPOS.md" ] || return 0
+  awk -F'|' 'function trim(x){gsub(/^[[:space:]]+|[[:space:]]+$/,"",x); gsub(/`/,"",x); return x}
+    /^\|/ { n = trim($2); p = trim($3)
+      if (n == "" || n == "Repo" || n ~ /^-+$/ || p == "" || p ~ /^</) next
+      print n "\t" p }' "$pl/tracking/REPOS.md" \
+  | while IFS="$(printf '\t')" read -r n p; do
+      case "$p" in /*) ;; *) p="$pl/$p" ;; esac
+      if [ -d "$p" ]; then p="$(cd "$p" && pwd)"; fi
+      printf '%s\t%s\n' "$n" "$p"
+    done
+}
+
+# Relative path from directory $2 to path $1 (both absolute, no trailing slash).
+relpath() {
+  local to="$1" from="$2" common="$2" up=""
+  while [ "${to#"$common"/}" = "$to" ] && [ "$to" != "$common" ]; do
+    common="$(dirname "$common")"; up="../$up"
+    [ "$common" = / ] && { printf '%s%s\n' "$up" "${to#/}"; return 0; }
+  done
+  if [ "$to" = "$common" ]; then printf '%s\n' "${up:-.}" | sed 's|/$||'; else printf '%s%s\n' "$up" "${to#"$common"/}"; fi
+}

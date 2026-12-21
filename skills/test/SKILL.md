@@ -50,7 +50,7 @@ Also needed: the build or commit under test, available simulators, emulators and
 4. **Classify each check** as PASSED, FAILED, PARTIAL or NOT RUN. A simulator result is never reported as a real-device result. One OS version is never reported as coverage of another. A flaky test that passed on retry is reported with the number of attempts.
 5. **Failures.** For each failure, give reproduction steps and the failing output. Create a `BUG-NNN` record (template `${CLAUDE_PLUGIN_ROOT}/templates/specification/BUG.md`) when the user wants it tracked. Do not change application code, and do not skip, weaken or delete tests to get a green run. Quarantining a test needs user approval and a tracked bug.
 6. **Write the report** from `${CLAUDE_PLUGIN_ROOT}/templates/quality/TEST-REPORT.md` to `docs/quality/test-reports/YYYY-MM-DD-<scope>.md`. For a small task, the evidence may go in the task's "Completion evidence" instead; say which.
-7. **Task states.** Move a task to `DONE` only when every acceptance criterion has PASSED evidence. On failure, move it back to `IN_PROGRESS` and record why.
+7. **Task states.** Move a task to `DONE` only when every acceptance criterion has PASSED evidence; then event `task_done` with a one-line evidence summary (tracker sync: `${CLAUDE_PLUGIN_ROOT}/shared/tracker-sync.md`). On failure, move it back to `IN_PROGRESS` and record why.
 8. **Gate G5 (release QA).** When the scope is a release candidate, G5 passes only if the critical tests (as defined in the approved strategy) are executed and PASSED and no `BLOCKED` item is open in scope. Ask the G5 question per `${CLAUDE_PLUGIN_ROOT}/shared/approval-gates.md`, with links to the report. Without approval the outcome is `NEEDS APPROVAL (G5)`.
 
 ## Agent delegation

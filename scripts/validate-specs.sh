@@ -24,6 +24,13 @@ done
 TARGET="$(abs_dir "$TARGET")"
 SP="$TARGET/specs"
 TEAM=0; [ -d "$TARGET/tracking/focus" ] && TEAM=1
+# Multi-repo (ADR-0011): a planning repository, or a code repository linked to one.
+MODE="$(config_get "$TARGET/.mobile-framework/config" mode)"
+PLAN="$(planning_dir "$TARGET")"
+# require_issue=yes in tracker.conf (ADR-0011): features, bugs and active tasks need an issue link.
+REQ_ISSUE=0; [ "$(config_get "$TARGET/.mobile-framework/tracker.conf" require_issue)" = yes ] && REQ_ISSUE=1
+ISSUE_RE='Issue:\**[[:space:]]*(https?://|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+#[0-9]|OP#[0-9]|#[0-9]|[A-Z][A-Z0-9]+-[0-9])'
+has_issue() { head -n 15 "$1" | sed 's/<!--.*-->//g' | grep -qE "$ISSUE_RE"; }
 
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/mobile-specs.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
@@ -68,7 +75,19 @@ EOF
   dups="$(awk -F'\t' -v d="$dom" '$1==d{c[$2]++} END{for(k in c) if(c[k]>1) print k}' "$CAP" | LC_ALL=C sort | tr '\n' ' ')"
   [ -z "$dups" ] || { wanted "$item" && issue ERROR "$item" "$f" "duplicate requirement IDs: $dups"; true; }
 done
+if [ -n "$PLAN" ]; then
+  # Linked code repository: requirements come from the planning repository's capability specs.
+  if ls "$SP"/capabilities/*/spec.md >/dev/null 2>&1; then
+    issue WARNING "capabilities" "$SP/capabilities" "this repository is linked to a planning repository; capability specs belong there ($PLAN/specs/capabilities)"
+  fi
+  for f in "$PLAN"/specs/capabilities/*/spec.md; do
+    [ -f "$f" ] || continue
+    dom="$(basename "$(dirname "$f")")"
+    specs_blocks spec "$f" | awk -F'\t' -v d="$dom" '$2 != "" { print d "\t" $2 }' >> "$CAP" || true
+  done
+fi
 cap_has() { awk -F'\t' -v i="$1" '$2==i{f=1} END{exit !f}' "$CAP"; }
+has_delta() { [ -n "$(specs_blocks delta "$1")" ]; }
 
 # ---------- Delta checks shared by features and bugs ----------
 check_delta() { # item file archived
@@ -141,6 +160,28 @@ for d in "$SP"/features/*/; do
     [ "$erows" -gt 0 ] || issue ERROR "$fid" "$d/requirements.md" "quick change without an '## Eligibility' table"
     [ -z "$eyes" ] || issue ERROR "$fid" "$d/requirements.md" "not eligible for a quick change ($eyes): use the full feature flow"
     [ -z "$eunk" ] || issue WARNING "$fid" "$d/requirements.md" "eligibility not answered: $eunk"
+  elif [ -n "$PLAN" ]; then
+    # Linked code repository: this repository's part of a planning-repository feature.
+    acfile="$d/acceptance-criteria.md"
+    for req in acceptance-criteria.md tasks.md; do
+      [ -f "$d/$req" ] || issue ERROR "$fid" "$d" "missing $req"
+    done
+    [ -f "$d/technical-design.md" ] || issue WARNING "$fid" "$d" "no technical-design.md (fine for a small change; say so in tasks.md)"
+    pdir=""; for x in "$PLAN"/specs/features/"$fid"-*/; do [ -d "$x" ] && pdir="${x%/}"; done
+    if [ -z "$pdir" ]; then
+      issue ERROR "$fid" "$d" "$fid is not a feature of the planning repository ($PLAN/specs/features); take FEAT IDs from there"
+    elif [ -f "$pdir/requirements.md" ]; then
+      # Known requirements for AC links: the planning feature's delta.
+      parch=0; specs_is_archived "$pdir/requirements.md" && parch=1
+      specs_blocks delta "$pdir/requirements.md" | awk -F'\t' -v o="$fid" -v a="$parch" '$2 != "" { print o "\t" $1 "\t" $2 "\t" a }' >> "$DELTAS" || true
+    fi
+    if [ -f "$d/requirements.md" ] && has_delta "$d/requirements.md"; then
+      issue ERROR "$fid" "$d/requirements.md" "Capability changes belong in the planning repository's $fid requirements.md, not here"
+    fi
+  elif [ "$MODE" = planning ]; then
+    # Planning repository: requirements and delta here; design, platform AC and tasks in the code repositories.
+    acfile="$d/acceptance-criteria.md"
+    [ -f "$d/requirements.md" ] || issue ERROR "$fid" "$d" "missing requirements.md"
   else
     acfile="$d/acceptance-criteria.md"
     for req in requirements.md acceptance-criteria.md tasks.md; do
@@ -148,8 +189,11 @@ for d in "$SP"/features/*/; do
     done
     [ -f "$d/technical-design.md" ] || issue WARNING "$fid" "$d" "no technical-design.md (fine for a small change; say so in requirements.md)"
   fi
+  if [ "$REQ_ISSUE" -eq 1 ] && [ -f "$d/requirements.md" ] && ! has_issue "$d/requirements.md"; then
+    issue WARNING "$fid" "$d/requirements.md" "no Issue link on the status line (require_issue=yes)"
+  fi
   archived=0
-  if [ -f "$d/requirements.md" ]; then
+  if [ -f "$d/requirements.md" ] && [ -z "$PLAN" ]; then
     specs_is_archived "$d/requirements.md" && archived=1
     grep -qE '^## Capability changes[[:space:]]*$' "$d/requirements.md" || issue WARNING "$fid" "$d/requirements.md" "no '## Capability changes' section (write the delta, or 'None')"
     check_delta "$fid" "$d/requirements.md" "$archived"
@@ -179,15 +223,20 @@ EOF
   fi
   if [ -f "$d/tasks.md" ]; then
     trecs="$(awk "$SPECS_AWK_STRIP"'
-      function flush() { if (id != "") printf "%s\t%s\t%s\t%s\n", id, st, ev, ow; id = "" }
-      /^###[[:space:]]+TASK-[0-9]+/ { flush(); match($0, /TASK-[0-9]+/); id = substr($0, RSTART, RLENGTH); st = ""; ev = 0; ow = 0; next }
+      function flush() { if (id != "") printf "%s\t%s\t%s\t%s\t%s\n", id, st, ev, ow, is; id = "" }
+      /^###[[:space:]]+TASK-[0-9]+/ { flush(); match($0, /TASK-[0-9]+/); id = substr($0, RSTART, RLENGTH); st = ""; ev = 0; ow = 0; is = 0; next }
+      id != "" && /^- \*\*Issue:\*\*[[:space:]]*(https?:\/\/|[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+#[0-9]|OP#[0-9]|#[0-9]|[A-Z][A-Z0-9]+-[0-9])/ { is = 1 }
       id != "" && /^- \*\*Owner:\*\*[[:space:]]*[^[:space:]]/ && $0 !~ /Owner:\*\*[[:space:]]*(—|-|none)[[:space:]]*$/ { ow = 1 }
       id != "" && /^- \*\*Status:\*\*/ { v = $0; sub(/^- \*\*Status:\*\*[[:space:]]*/, "", v); split(v, a, /[[:space:]]+/); st = a[1] }
       id != "" && /^- \*\*Completion evidence:\*\*[[:space:]]*[^[:space:]]/ { ev = 1 }
       END { flush() }' "$d/tasks.md")"
     [ -n "$trecs" ] || issue WARNING "$fid" "$d/tasks.md" "no tasks (### TASK-NNN)"
-    while IFS="$(printf '\t')" read -r tid st ev ow; do
+    fiss=0; [ -f "$d/requirements.md" ] && has_issue "$d/requirements.md" && fiss=1
+    while IFS="$(printf '\t')" read -r tid st ev ow is; do
       [ -n "$tid" ] || continue
+      if [ "$REQ_ISSUE" -eq 1 ] && [ "$is" != 1 ] && [ "$fiss" -eq 0 ]; then
+        case "$st" in IN_PROGRESS|REVIEW|TESTING) issue WARNING "$fid" "$d/tasks.md" "$tid is $st without an Issue link (require_issue=yes)" ;; esac
+      fi
       if [ "$TEAM" -eq 1 ] && [ "$ow" != 1 ]; then
         case "$st" in IN_PROGRESS|REVIEW|TESTING) issue WARNING "$fid" "$d/tasks.md" "$tid is $st without an Owner (team mode)" ;; esac
       fi
@@ -220,6 +269,11 @@ for f in "$SP"/bugs/BUG-*.md; do
   wanted "$bid" || continue
   note_checked "$bid"
   archived=0; specs_is_archived "$f" && archived=1
+  if [ "$REQ_ISSUE" -eq 1 ] && ! has_issue "$f"; then issue WARNING "$bid" "$f" "no Issue link on the status line (require_issue=yes)"; fi
+  if [ -n "$PLAN" ] && has_delta "$f"; then
+    issue ERROR "$bid" "$f" "Capability changes belong in the planning repository (a BUG or FEAT there), not in a linked code repository"
+    continue
+  fi
   check_delta "$bid" "$f" "$archived"
 done
 

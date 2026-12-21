@@ -52,6 +52,7 @@ CFG="$TARGET/.mobile-framework/config"
 installed="$(config_get "$CFG" framework_version)"
 profile="$(config_get "$CFG" profile)"
 preset="$(config_get "$CFG" preset)"
+tracker="$(config_get "$TARGET/.mobile-framework/tracker.conf" tracker)"
 
 # Focus: shared file, or in team mode the caller's own file.
 FOCUS="$TR/CURRENT-FOCUS.md"; team=0; me=""
@@ -180,8 +181,8 @@ if [ "$FORMAT" = json ]; then
   printf '{"initialised":true,"target":%s,' "$(js "$TARGET")"
   printf '"project":{"name":%s,"phase":%s,"health":%s,"app_version":%s,"active_milestone":%s,"updated":%s},' \
     "$(jsn "$p_project")" "$(jsn "$p_phase")" "$(jsn "$p_health")" "$(jsn "$p_version")" "$(jsn "$p_milestone")" "$(jsn "$p_updated")"
-  printf '"framework":{"installed":%s,"plugin":%s,"update_available":%s,"profile":%s,"preset":%s},' \
-    "$(jsn "$installed")" "$(js "$FRAMEWORK_VERSION")" "$update_available" "$(jsn "${profile:-full}")" "$(jsn "$preset")"
+  printf '"framework":{"installed":%s,"plugin":%s,"update_available":%s,"profile":%s,"preset":%s,"tracker":%s},' \
+    "$(jsn "$installed")" "$(js "$FRAMEWORK_VERSION")" "$update_available" "$(jsn "${profile:-full}")" "$(jsn "$preset")" "$(jsn "$tracker")"
   printf '"focus":{"file":%s,"current_task":%s,"state":%s,"next_actions":%s},' \
     "$(js "${FOCUS#"$TARGET"/}")" "$(jsn "$c_task")" "$(jsn "$c_state")" "$(jarr "$NEXT")"
   printf '"team":{"enabled":%s,"handle":%s,"members":[' "$( [ "$team" -eq 1 ] && echo true || echo false )" "$(jsn "$me")"
@@ -303,6 +304,7 @@ fi
 echo
 [ -z "$profile" ] || printf 'Profile:        %s\n' "$profile"
 [ -z "$preset" ] || printf 'Preset:         %s\n' "$preset"
+[ -z "$tracker" ] || [ "$tracker" = none ] || printf 'Tracker:        %s (log: tracking/TRACKER-SYNC.md)\n' "$tracker"
 if [ -n "$installed" ]; then
   printf 'Framework:      initialised with %s, plugin is %s' "$installed" "$FRAMEWORK_VERSION"
   if [ "$installed" != "$FRAMEWORK_VERSION" ]; then printf ' → run /mobile:update to review template changes'; fi

@@ -26,7 +26,7 @@ Turn one approved task into a small, tested, reviewable change with evidence, an
 
 ## Workflow
 1. **Check preconditions.** Status `READY` or `IN_PROGRESS`; dependencies `DONE`; GS for the parent FEAT/BUG in the PROJECT-STATUS decision log; UI tasks have an approved UI spec. Missing → stop and report what is missing (outcome `BLOCKED` or `NEEDS APPROVAL`).
-2. **Start.** Task → `IN_PROGRESS` in the record and BACKLOG row. Update CURRENT-FOCUS (task, objective, files expected to change, next actions). Run `git status --short` and note pre-existing changes so they are not mixed into this task.
+2. **Start.** Task → `IN_PROGRESS` in the record and BACKLOG row. Update CURRENT-FOCUS (task, objective, files expected to change, next actions). Run `git status --short` and note pre-existing changes so they are not mixed into this task. Event `task_started` (tracker sync: `${CLAUDE_PLUGIN_ROOT}/shared/tracker-sync.md`).
 3. **Baseline.** Run the relevant existing tests for the area before editing. Record results. Pre-existing failures are recorded, not fixed (new BACKLOG item).
 4. **Choose the implementer.** Shared app code → `mobile:mobile-developer`. iOS host project (Swift in the host app, Xcode project, Info.plist, entitlements) → `mobile:ios-specialist`. Android host project (Kotlin, Gradle, manifest) → `mobile:android-specialist`. Small tasks may be done inline under the same rules. Pass the task ID, spec paths and adapter paths.
 5. **Test first where practical.** Write or extend a test that expresses each acceptance criterion; confirm it fails for the right reason. For UI that cannot be unit-tested, define the manual device check in the task.
@@ -34,7 +34,7 @@ Turn one approved task into a small, tested, reviewable change with evidence, an
 7. **Guard the diff.** `git diff --stat` and `git diff`. Compare against `reference/change-guard.md`. Any guarded change without a recorded approval → stop and ask, naming the file and the exact change.
 8. **Verify.** Run the project's own commands (from `package.json` scripts, Gradle tasks, Xcode schemes, Makefile, CI config, or the adapter's commands table): format/lint, typecheck, unit tests, affected integration tests, and a debug build of each affected platform when native code or config changed. Record each with command, exit code and key output lines. Anything that cannot run → NOT RUN with the reason.
 9. **Record evidence** in the task's "Completion evidence": commands and results, AC → test mapping, manual checks still needed, files changed.
-10. **Hand over.** All criteria implemented and checks run → task `REVIEW` (never `DONE` here). Failing checks that you cannot resolve → stay `IN_PROGRESS` with notes, or `BLOCKED` with a `BLK-NNN` entry. Update CURRENT-FOCUS.
+10. **Hand over.** All criteria implemented and checks run → task `REVIEW` (never `DONE` here); event `task_review` (tracker sync: `${CLAUDE_PLUGIN_ROOT}/shared/tracker-sync.md`). Failing checks that you cannot resolve → stay `IN_PROGRESS` with notes, or `BLOCKED` with a `BLK-NNN` entry. Update CURRENT-FOCUS.
 
 ## Agent delegation
 - `mobile:mobile-developer`: shared-code tasks (default).

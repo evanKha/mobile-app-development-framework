@@ -1,6 +1,6 @@
 # BUG-NNN: <title>
 
-_Status: REPORTED | REPRODUCED | ROOT_CAUSED | FIXED | VERIFIED | WONT_FIX · Severity: S1–S4 · Reported: YYYY-MM-DD_
+_Status: REPORTED | REPRODUCED | ROOT_CAUSED | FIXED | VERIFIED | WONT_FIX · Severity: S1–S4 · Reported: YYYY-MM-DD · Issue:_
 
 ## Report
 - **Observed:**

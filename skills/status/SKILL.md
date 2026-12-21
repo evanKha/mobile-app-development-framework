@@ -26,6 +26,7 @@ Give an accurate, file-based status of the project without relying on conversati
 2. `brief`: summarise phase, health, current task and state, feature step, next actions, task counts, milestone progress (tasks DONE / total per milestone, from the script), open blockers, knowledge gaps, latest session, framework version note.
 3. `full`: also check consistency and list every problem found:
    - The task in CURRENT-FOCUS exists in BACKLOG (or a feature `tasks.md`) with the same state. Team mode (`tracking/focus/` exists): the same for every `tracking/focus/<handle>.md`; two people on the same task, or an IN_PROGRESS task whose Owner has no focus file, is a finding.
+   - Tracker (when `.mobile-framework/tracker.conf` exists): `tracker.sh --show`; the last rows of `tracking/TRACKER-SYNC.md`; FAILED rows not retried are findings. If the user wants a tracker comparison, read the linked issues with the tracker's tool (read-only) and report issues whose state disagrees with the task; never change the task from the tracker.
    - Every `BLOCKED` task has an `OPEN` blocker row, and every `OPEN` blocker references an existing task.
    - Every `DONE` task has completion evidence.
    - `PROJECT-STATUS` "Last updated" is not older than the newest session file.
