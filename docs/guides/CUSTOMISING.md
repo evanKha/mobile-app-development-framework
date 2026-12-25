@@ -22,7 +22,7 @@ A profile turns off whole groups of `/mobile:*` skills for a project, using Clau
 |---|---|
 | `full` | nothing (default) |
 | `no-store` | `deploy`, `app-store-preparation`, `ios-deployment`, `android-deployment` (release planning stays) |
-| `no-discovery` | `idea`, `research` |
+| `no-discovery` | `idea`, `research`, `product-review` |
 | `no-backend` | `api-design`, `database-design` |
 | `lean` | `no-store` + `no-discovery` |
 

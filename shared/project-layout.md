@@ -9,7 +9,7 @@ Created in the **application repository** by `/mobile:project-init`. Git-tracked
 ├── .claude/rules/project.md      # project-owned context and rules per area (always loaded; never updated by the framework)
 ├── .mobile-framework/            # framework bookkeeping: config, managed-files.tsv, backups, proposals
 ├── docs/
-│   ├── product/                  # VISION, IDEA-BRIEF, MARKET-RESEARCH, PRD, MVP
+│   ├── product/                  # VISION, IDEA-BRIEF, MARKET-RESEARCH, PRD, MVP, reviews/
 │   ├── architecture/             # OVERVIEW, TECHNICAL-STACK, CODEBASE-MAP, DATA-FLOW, API-CONTRACTS, DATABASE
 │   ├── design/                   # USER-FLOWS, NAVIGATION, DESIGN-SYSTEM, ui-specifications/FEAT-NNN-<screen>.md
 │   ├── audit/                    # BASELINE, DEPENDENCIES, TECHNICAL-DEBT, SECURITY (brownfield)

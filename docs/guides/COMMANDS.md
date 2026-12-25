@@ -1,6 +1,6 @@
 # Commands and skills
 
-All 27 skills are invoked as `/mobile:<name>`. Arguments in `[ ]` are optional. The authoritative argument list is the `argument-hint` in each `skills/<name>/SKILL.md`.
+All 28 skills are invoked as `/mobile:<name>`. Arguments in `[ ]` are optional. The authoritative argument list is the `argument-hint` in each `skills/<name>/SKILL.md`.
 
 ## Set up and track
 | Command | Purpose |
@@ -16,6 +16,7 @@ All 27 skills are invoked as `/mobile:<name>`. Arguments in `[ ]` are optional. 
 |---|---|
 | `/mobile:idea [description\|update]` | Validate an idea or problem |
 | `/mobile:research [market\|competitors\|technology\|feasibility]` | Evidence-based research |
+| `/mobile:product-review [full\|FEAT-NNN\|<feature>]` | Review existing features, compare with competitors, propose prioritised improvements |
 | `/mobile:prd [full\|mvp\|stories\|nfr\|roadmap\|FEAT-NNN]` | Product definition (gate G1) |
 | `/mobile:design [full\|flows\|navigation\|system\|screens FEAT-NNN\|review]` | UX and UI specification (gate G2) |
 | `/mobile:architect [select\|design\|adr <title>\|review]` | Technology selection and architecture (gate G3) |

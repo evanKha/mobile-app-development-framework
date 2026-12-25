@@ -17,7 +17,7 @@ flowchart TD
   B --> F[Feature inventory]
   F --> V[Baseline validation: existing tests, builds, lint, type checks]
   V --> C{{"User confirms baseline"}}
-  C --> N[Next: feature, bug fix, or modernisation assessment]
+  C --> N[Next: product review, feature, bug fix, or modernisation assessment]
 ```
 
 ## Approval gates

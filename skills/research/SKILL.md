@@ -11,7 +11,7 @@ Answer specific research questions with sourced evidence so product and technica
 
 ## When to use
 - Use: before or during `/mobile:prd` (competitors, user needs, business model constraints); before `/mobile:architect` (capability and SDK feasibility on candidate platforms); when a decision depends on a store rule or platform limit.
-- Do not use: deciding MVP scope (`/mobile:prd`); choosing the stack (`/mobile:architect`, which may call this research); dependency vulnerability checks (`/mobile:security`); release-time store requirement checks (release-manager in `/mobile:release`).
+- Do not use: reviewing this app's own features against competitors (`/mobile:product-review`); deciding MVP scope (`/mobile:prd`); choosing the stack (`/mobile:architect`, which may call this research); dependency vulnerability checks (`/mobile:security`); release-time store requirement checks (release-manager in `/mobile:release`).
 
 ## Inputs
 - `$ARGUMENTS`: a scope and optionally a question.

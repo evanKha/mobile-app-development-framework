@@ -33,9 +33,9 @@ profile_skills() {
   case "$1" in
     full) echo "" ;;
     no-store) echo "app-store-preparation ios-deployment android-deployment deploy" ;;
-    no-discovery) echo "idea research" ;;
+    no-discovery) echo "idea research product-review" ;;
     no-backend) echo "api-design database-design" ;;
-    lean) echo "app-store-preparation ios-deployment android-deployment deploy idea research" ;;
+    lean) echo "app-store-preparation ios-deployment android-deployment deploy idea research product-review" ;;
     *) return 1 ;;
   esac
 }
@@ -43,7 +43,7 @@ profile_help() {
   cat <<'EOF'
 full          every skill on (default)
 no-store      the team does not publish to the stores: off deploy, app-store-preparation, ios-deployment, android-deployment (release planning stays)
-no-discovery  product discovery happens elsewhere: off idea, research
+no-discovery  product discovery happens elsewhere: off idea, research, product-review
 no-backend    another team owns the backend: off api-design, database-design
 lean          no-store + no-discovery
 Combine with commas, e.g. --set no-store,no-backend

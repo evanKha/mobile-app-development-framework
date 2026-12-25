@@ -41,6 +41,7 @@ All notable changes to this framework are documented here. The format follows [K
 - `status.sh --json` (project, framework, focus, team, tasks, drift, milestones, blockers, learnings, knowledge gaps, specs summary) and `--dashboard` (one screen with progress bars); `/mobile:status dashboard|json`.
 - `docs/guides/CUSTOMISING.md`; a Scripts section in `docs/guides/COMMANDS.md`.
 - `tests/scripts/test-customise.sh` (50 assertions).
+- Skill `product-review` (28 skills): reviews existing features from the user's side, compares them per feature with competitors and proposes prioritised improvements with a roadmap and Top 5, in `docs/product/reviews/` from `templates/product/PRODUCT-REVIEW.md`. The `no-discovery` and `lean` profiles turn it off.
 - `.gitignore`, and `validate.sh` checks that it exists and that no OS or build artefacts are tracked.
 ### Changed
 - `status.sh` collects first and then prints; text output adds Profile and Preset lines and renumbers next actions.
