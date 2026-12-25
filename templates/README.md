@@ -12,6 +12,7 @@
 |---|---|---|
 | `product/IDEA-BRIEF.md` | `/mobile:idea` | `docs/product/IDEA-BRIEF.md` |
 | `product/MARKET-RESEARCH.md` | `/mobile:research` | `docs/product/MARKET-RESEARCH.md` |
+| `product/PRODUCT-REVIEW.md` | `/mobile:product-review` | `docs/product/reviews/YYYY-MM-DD-<scope>.md` |
 | `product/VISION.md`, `PRD.md`, `ROADMAP.md` | `/mobile:prd` | `docs/product/`, `plans/roadmap/ROADMAP.md` |
 | `design/USER-FLOWS.md`, `NAVIGATION.md`, `DESIGN-SYSTEM.md`, `UI-SPEC.md` | `/mobile:design` | `docs/design/` (UI specs: `ui-specifications/FEAT-NNN-<screen>.md`) |
 | `architecture/TECH-SELECTION.md`, `OVERVIEW.md`, `TECHNICAL-STACK.md`, `DATA-FLOW.md`, `ADR.md` | `/mobile:architect` | `docs/architecture/`, `docs/decisions/` |

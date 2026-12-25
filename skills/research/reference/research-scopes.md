@@ -5,7 +5,7 @@ Reference for `/mobile:research`. Use it to frame questions for `mobile:market-r
 ## Source priority
 1. **Official / primary** (can be Verified): vendor documentation and release notes, App Store and Google Play listings and policy pages, Apple Developer and Android Developers sites, W3C, OWASP, government or regulator pages, the competitor's own website for its own pricing and features.
 2. **Reputable secondary** (Reported): established industry publications, analyst reports with a named methodology, peer-reviewed papers.
-3. **Weak** (Unverified at best): blogs, forums, social posts, AI-generated summaries, undated pages. Use only as leads to an official source.
+3. **Weak** (Unverified at best): blogs, forums, social posts, AI-generated summaries, undated pages. Use only as leads to an official source. Exception: store reviews and community posts are Reported evidence of what users say they feel (themes, with the number of posts read), never of how a product works or how common a problem is.
 
 Store listings, prices and policies change. Every row records the access date.
 

@@ -38,7 +38,7 @@ d_wfhead()   { grep -v '^## Failure handling$' "$1/workflows/bug-fix.md" > "$1/x
 d_wfindex()  { grep -v '(bug-fix.md)' "$1/workflows/README.md" > "$1/x" && mv "$1/x" "$1/workflows/README.md"; }
 d_adrgap()   { mv "$1/docs/architecture/decisions/ADR-0003-project-instructions-injection.md" "$1/docs/architecture/decisions/ADR-0009-gap.md"; }
 d_verified() { sed 's/^Verified: 2026-12-09.*/Verified: yesterday/' "$1/platforms/capacitor/testing.md" > "$1/x" && mv "$1/x" "$1/platforms/capacitor/testing.md"; }
-d_count()    { sed 's/Skills (27 of 27)/Skills (26 of 26)/' "$1/IMPLEMENTATION-STATUS.md" > "$1/x" && mv "$1/x" "$1/IMPLEMENTATION-STATUS.md"; }
+d_count()    { sed 's/Skills ([0-9]* of [0-9]*)/Skills (1 of 1)/' "$1/IMPLEMENTATION-STATUS.md" > "$1/x" && mv "$1/x" "$1/IMPLEMENTATION-STATUS.md"; }
 
 inject unknown-command  "unknown command /mobile:does-not-exist" d_command
 inject missing-path     "missing path shared/no-such-file.md"      d_path

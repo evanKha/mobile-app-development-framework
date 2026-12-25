@@ -35,6 +35,7 @@ Invocation is `/mobile:<command>`. The left column is the skill directory under 
 | `idea` | idea-validation | Idea and problem validation |
 | `research` | market-research | Market, competitor and technology research |
 | `prd` | product-requirements | PRD, MVP, user stories, roadmap |
+| `product-review` | *(new)* | Existing-feature review, competitor comparison, prioritised improvements |
 | `design` | ui-ux-design | Flows, IA, UI specs, accessibility |
 | `architect` | architecture-design | Tech selection, architecture, ADRs |
 | `feature` | feature-specification | Requirement → spec → plan → implement → test → review → docs |
@@ -53,4 +54,4 @@ Invocation is `/mobile:<command>`. The left column is the skill directory under 
 
 Capability skills keep their original names and can be called directly or by the commands above: `database-design`, `api-design`, `implementation`, `code-review`, `performance-audit`, `app-store-preparation`, `ios-deployment`, `android-deployment`.
 
-All 22 skills of the original structure are covered, either under their own name or as the command that replaces them. Five skills are added (`bugfix`, `migrate`, `deploy`, `status`, `update`), for **27 skills** in total.
+All 22 skills of the original structure are covered, either under their own name or as the command that replaces them. Six skills are added (`bugfix`, `migrate`, `deploy`, `status`, `update`, `product-review`), for **28 skills** in total.

@@ -10,7 +10,7 @@ flowchart TB
     W["new-app · existing-app · idea-to-mvp · new-feature · bug-fix · modernization · app-testing · app-release · app-maintenance"]
   end
   subgraph L2["Layer 2 — Skills (skills/) — invoked as /mobile:&lt;skill&gt;"]
-    S["19 command skills + 8 capability skills"]
+    S["20 command skills + 8 capability skills"]
   end
   subgraph L3["Layer 3 — Agents (agents/)"]
     A["12 specialists, each with explicit allowed / restricted actions"]
